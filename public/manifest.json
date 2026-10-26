@@ -1,0 +1,14 @@
+{
+  "name": "Crystal Shop — Price List & POS",
+  "short_name": "Crystal Shop",
+  "description": "Offline price list search and point of sale for Crystal Shop",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#1f4e78",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
