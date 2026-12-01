@@ -1,0 +1,794 @@
+[
+ {
+  "id": "seed-1",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "NB",
+  "price": 84,
+  "note": "Large Pack / Best"
+ },
+ {
+  "id": "seed-2",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "S",
+  "price": 70,
+  "note": "Large Pack / Best"
+ },
+ {
+  "id": "seed-3",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "M",
+  "price": 56,
+  "note": "Large Pack / Best"
+ },
+ {
+  "id": "seed-4",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "L",
+  "price": 50,
+  "note": "Large Pack / Best"
+ },
+ {
+  "id": "seed-5",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 44,
+  "note": "Large Pack / Best"
+ },
+ {
+  "id": "seed-6",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 38,
+  "note": "Large Pack / Best"
+ },
+ {
+  "id": "seed-7",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "XXXL",
+  "price": 35,
+  "note": "Large Pack / Best"
+ },
+ {
+  "id": "seed-8",
+  "name": "Molfix",
+  "brand": "Molfix",
+  "category": "Diapers",
+  "size": "NB",
+  "price": 84,
+  "note": "Best"
+ },
+ {
+  "id": "seed-9",
+  "name": "Molfix",
+  "brand": "Molfix",
+  "category": "Diapers",
+  "size": "S",
+  "price": 64,
+  "note": "Best"
+ },
+ {
+  "id": "seed-10",
+  "name": "Molfix",
+  "brand": "Molfix",
+  "category": "Diapers",
+  "size": "M",
+  "price": 56,
+  "note": "Best"
+ },
+ {
+  "id": "seed-11",
+  "name": "Molfix",
+  "brand": "Molfix",
+  "category": "Diapers",
+  "size": "L",
+  "price": 50,
+  "note": "Best"
+ },
+ {
+  "id": "seed-12",
+  "name": "Molfix",
+  "brand": "Molfix",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 44,
+  "note": "Best"
+ },
+ {
+  "id": "seed-13",
+  "name": "Molfix",
+  "brand": "Molfix",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 38,
+  "note": "Best"
+ },
+ {
+  "id": "seed-14",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "S",
+  "price": 96,
+  "note": "Large Pack / Standard"
+ },
+ {
+  "id": "seed-15",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "M",
+  "price": 88,
+  "note": "Large Pack / Standard"
+ },
+ {
+  "id": "seed-16",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "L",
+  "price": 80,
+  "note": "Large Pack / Standard"
+ },
+ {
+  "id": "seed-17",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 72,
+  "note": "Large Pack / Standard"
+ },
+ {
+  "id": "seed-18",
+  "name": "Care Baby",
+  "brand": "Care Baby",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 60,
+  "note": "Large Pack / Standard"
+ },
+ {
+  "id": "seed-19",
+  "name": "Langot",
+  "brand": "Langot",
+  "category": "Diapers",
+  "size": "S",
+  "price": 92,
+  "note": "Good"
+ },
+ {
+  "id": "seed-20",
+  "name": "Langot",
+  "brand": "Langot",
+  "category": "Diapers",
+  "size": "M",
+  "price": 84,
+  "note": "Good"
+ },
+ {
+  "id": "seed-21",
+  "name": "Langot",
+  "brand": "Langot",
+  "category": "Diapers",
+  "size": "L",
+  "price": 70,
+  "note": "Good"
+ },
+ {
+  "id": "seed-22",
+  "name": "Langot",
+  "brand": "Langot",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 70,
+  "note": "Good"
+ },
+ {
+  "id": "seed-23",
+  "name": "Guddu",
+  "brand": "Guddu",
+  "category": "Diapers",
+  "size": "S",
+  "price": 48,
+  "note": "Good"
+ },
+ {
+  "id": "seed-24",
+  "name": "Guddu",
+  "brand": "Guddu",
+  "category": "Diapers",
+  "size": "M",
+  "price": 44,
+  "note": "Good"
+ },
+ {
+  "id": "seed-25",
+  "name": "Guddu",
+  "brand": "Guddu",
+  "category": "Diapers",
+  "size": "L",
+  "price": 40,
+  "note": "Good"
+ },
+ {
+  "id": "seed-26",
+  "name": "Guddu",
+  "brand": "Guddu",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 36,
+  "note": "Good"
+ },
+ {
+  "id": "seed-27",
+  "name": "Rompers",
+  "brand": "Rompers",
+  "category": "Diapers",
+  "size": "S",
+  "price": 48,
+  "note": "Good"
+ },
+ {
+  "id": "seed-28",
+  "name": "Rompers",
+  "brand": "Rompers",
+  "category": "Diapers",
+  "size": "M",
+  "price": 44,
+  "note": "Good"
+ },
+ {
+  "id": "seed-29",
+  "name": "Rompers",
+  "brand": "Rompers",
+  "category": "Diapers",
+  "size": "L",
+  "price": 40,
+  "note": "Good"
+ },
+ {
+  "id": "seed-30",
+  "name": "Rompers",
+  "brand": "Rompers",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 36,
+  "note": "Good"
+ },
+ {
+  "id": "seed-31",
+  "name": "Rocket",
+  "brand": "Rocket",
+  "category": "Diapers",
+  "size": "S",
+  "price": 46,
+  "note": "Good"
+ },
+ {
+  "id": "seed-32",
+  "name": "Rocket",
+  "brand": "Rocket",
+  "category": "Diapers",
+  "size": "M",
+  "price": 88,
+  "note": "Good"
+ },
+ {
+  "id": "seed-33",
+  "name": "Rocket",
+  "brand": "Rocket",
+  "category": "Diapers",
+  "size": "L",
+  "price": 80,
+  "note": "Good"
+ },
+ {
+  "id": "seed-34",
+  "name": "Rocket",
+  "brand": "Rocket",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 72,
+  "note": "Good"
+ },
+ {
+  "id": "seed-35",
+  "name": "Rocket",
+  "brand": "Rocket",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 52,
+  "note": "Good"
+ },
+ {
+  "id": "seed-36",
+  "name": "Tifel",
+  "brand": "Tifel",
+  "category": "Diapers",
+  "size": "S",
+  "price": 48,
+  "note": "Good"
+ },
+ {
+  "id": "seed-37",
+  "name": "Tifel",
+  "brand": "Tifel",
+  "category": "Diapers",
+  "size": "M",
+  "price": 44,
+  "note": "Good"
+ },
+ {
+  "id": "seed-38",
+  "name": "Tifel",
+  "brand": "Tifel",
+  "category": "Diapers",
+  "size": "L",
+  "price": 40,
+  "note": "Good"
+ },
+ {
+  "id": "seed-39",
+  "name": "Tifel",
+  "brand": "Tifel",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 36,
+  "note": "Good"
+ },
+ {
+  "id": "seed-40",
+  "name": "Tifel",
+  "brand": "Tifel",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 30,
+  "note": "Good"
+ },
+ {
+  "id": "seed-41",
+  "name": "Nana",
+  "brand": "Nana",
+  "category": "Diapers",
+  "size": "NB",
+  "price": 50,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-42",
+  "name": "Nana",
+  "brand": "Nana",
+  "category": "Diapers",
+  "size": "S",
+  "price": 44,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-43",
+  "name": "Nana",
+  "brand": "Nana",
+  "category": "Diapers",
+  "size": "M",
+  "price": 44,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-44",
+  "name": "Nana",
+  "brand": "Nana",
+  "category": "Diapers",
+  "size": "L",
+  "price": 40,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-45",
+  "name": "Nana",
+  "brand": "Nana",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 36,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-46",
+  "name": "Nana",
+  "brand": "Nana",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 30,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-47",
+  "name": "Nana",
+  "brand": "Nana",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 72,
+  "note": "Large Pack / Medium"
+ },
+ {
+  "id": "seed-48",
+  "name": "Nana",
+  "brand": "Nana",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 60,
+  "note": "Large Pack / Medium"
+ },
+ {
+  "id": "seed-49",
+  "name": "Good Care",
+  "brand": "Good Care",
+  "category": "Diapers",
+  "size": "M",
+  "price": 84,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-50",
+  "name": "Good Care",
+  "brand": "Good Care",
+  "category": "Diapers",
+  "size": "L",
+  "price": 72,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-51",
+  "name": "Good Care",
+  "brand": "Good Care",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 60,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-52",
+  "name": "Good Care",
+  "brand": "Good Care",
+  "category": "Diapers",
+  "size": "XXL",
+  "price": 56,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-53",
+  "name": "Bona Papa",
+  "brand": "Bona Papa",
+  "category": "Diapers",
+  "size": "S",
+  "price": 46,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-54",
+  "name": "Bona Papa",
+  "brand": "Bona Papa",
+  "category": "Diapers",
+  "size": "M",
+  "price": 88,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-55",
+  "name": "Bona Papa",
+  "brand": "Bona Papa",
+  "category": "Diapers",
+  "size": "L",
+  "price": 80,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-56",
+  "name": "Bona Papa",
+  "brand": "Bona Papa",
+  "category": "Diapers",
+  "size": "XL",
+  "price": 72,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-57",
+  "name": "Dry Pex",
+  "brand": "Dry Pex",
+  "category": "Diapers",
+  "size": "XXXL",
+  "price": 40,
+  "note": "Medium"
+ },
+ {
+  "id": "seed-58",
+  "name": "Adult Pamper - Rahat",
+  "brand": "Adult Pamper - Rahat",
+  "category": "Diapers",
+  "size": "",
+  "price": 90,
+  "note": "Adult"
+ },
+ {
+  "id": "seed-59",
+  "name": "Adult Pamper - SmartCare",
+  "brand": "Adult Pamper - SmartCare",
+  "category": "Diapers",
+  "size": "",
+  "price": 95,
+  "note": "Adult"
+ },
+ {
+  "id": "seed-60",
+  "name": "Pond Face Wash",
+  "brand": "",
+  "category": "Skincare",
+  "size": "",
+  "price": 550,
+  "note": ""
+ },
+ {
+  "id": "seed-61",
+  "name": "Blenca",
+  "brand": "",
+  "category": "Skincare",
+  "size": "",
+  "price": 550,
+  "note": ""
+ },
+ {
+  "id": "seed-62",
+  "name": "Johnson Soap",
+  "brand": "",
+  "category": "Skincare",
+  "size": "",
+  "price": 250,
+  "note": ""
+ },
+ {
+  "id": "seed-63",
+  "name": "Baby Fruit Feeding",
+  "brand": "",
+  "category": "Feeding",
+  "size": "",
+  "price": 250,
+  "note": ""
+ },
+ {
+  "id": "seed-64",
+  "name": "Vaseline Song",
+  "brand": "",
+  "category": "Skincare",
+  "size": "",
+  "price": 300,
+  "note": ""
+ },
+ {
+  "id": "seed-65",
+  "name": "Hair Shay - Small",
+  "brand": "",
+  "category": "Skincare",
+  "size": "",
+  "price": 350,
+  "note": ""
+ },
+ {
+  "id": "seed-66",
+  "name": "Hair Shay - Big",
+  "brand": "",
+  "category": "Skincare",
+  "size": "",
+  "price": 450,
+  "note": ""
+ },
+ {
+  "id": "seed-67",
+  "name": "Camera Pad",
+  "brand": "",
+  "category": "Pads",
+  "size": "",
+  "price": 150,
+  "note": "range seen 120-150, verify"
+ },
+ {
+  "id": "seed-68",
+  "name": "Cleopatra Pad",
+  "brand": "",
+  "category": "Pads",
+  "size": "",
+  "price": 190,
+  "note": "range seen 180-200, verify"
+ },
+ {
+  "id": "seed-69",
+  "name": "Molped",
+  "brand": "",
+  "category": "Pads",
+  "size": "",
+  "price": 350,
+  "note": ""
+ },
+ {
+  "id": "seed-70",
+  "name": "Sensitive - Small",
+  "brand": "",
+  "category": "Pads",
+  "size": "",
+  "price": 100,
+  "note": ""
+ },
+ {
+  "id": "seed-71",
+  "name": "Sensitive - Big",
+  "brand": "",
+  "category": "Pads",
+  "size": "",
+  "price": 120,
+  "note": ""
+ },
+ {
+  "id": "seed-72",
+  "name": "Soft Creme",
+  "brand": "",
+  "category": "Skincare",
+  "size": "",
+  "price": 145,
+  "note": "range seen 140-150, verify"
+ },
+ {
+  "id": "seed-73",
+  "name": "Johnsons / Dettol",
+  "brand": "",
+  "category": "Skincare",
+  "size": "",
+  "price": 250,
+  "note": ""
+ },
+ {
+  "id": "seed-74",
+  "name": "China Tissue KIZS (600 sheet)",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 450,
+  "note": ""
+ },
+ {
+  "id": "seed-75",
+  "name": "Nipple - Small (2 pc)",
+  "brand": "",
+  "category": "Feeding",
+  "size": "",
+  "price": 100,
+  "note": ""
+ },
+ {
+  "id": "seed-76",
+  "name": "Nipple - Large (2 pc)",
+  "brand": "",
+  "category": "Feeding",
+  "size": "",
+  "price": 150,
+  "note": ""
+ },
+ {
+  "id": "seed-77",
+  "name": "Nipple Double Lock - Large (2 pc)",
+  "brand": "",
+  "category": "Feeding",
+  "size": "",
+  "price": 190,
+  "note": "range seen 180-200, verify"
+ },
+ {
+  "id": "seed-78",
+  "name": "Limex Sheet",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 100,
+  "note": ""
+ },
+ {
+  "id": "seed-79",
+  "name": "Rocket Tissue",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 45,
+  "note": "range seen 40-50, verify"
+ },
+ {
+  "id": "seed-80",
+  "name": "Rahat Tissue (300 sheet)",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 165,
+  "note": "range seen 160-170, verify"
+ },
+ {
+  "id": "seed-81",
+  "name": "Nallya Tissue (500 sheet)",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 445,
+  "note": "range seen 440-450, verify"
+ },
+ {
+  "id": "seed-82",
+  "name": "Kitchen Roll",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 240,
+  "note": "range seen 230-250, verify"
+ },
+ {
+  "id": "seed-83",
+  "name": "Tissue Roll (Wales Silk)",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 75,
+  "note": "range seen 70-80, verify"
+ },
+ {
+  "id": "seed-84",
+  "name": "Roll (Montob)",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 145,
+  "note": "range seen 140-150, verify"
+ },
+ {
+  "id": "seed-85",
+  "name": "Rahat",
+  "brand": "",
+  "category": "Tissue",
+  "size": "",
+  "price": 57,
+  "note": "range seen 55-60, verify"
+ },
+ {
+  "id": "seed-86",
+  "name": "Rider",
+  "brand": "",
+  "category": "Misc",
+  "size": "",
+  "price": 60,
+  "note": "range seen 50-70, verify"
+ },
+ {
+  "id": "seed-87",
+  "name": "Touch-Sathi / Tosh",
+  "brand": "",
+  "category": "Misc",
+  "size": "",
+  "price": 150,
+  "note": ""
+ },
+ {
+  "id": "seed-88",
+  "name": "Treat Hygiene",
+  "brand": "",
+  "category": "Misc",
+  "size": "",
+  "price": 70,
+  "note": ""
+ }
+]

@@ -1,5 +1,5 @@
-const CACHE_NAME = "crystal-shop-v1";
-const APP_SHELL = ["/", "/login", "/pos", "/manage", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png"];
+const CACHE_NAME = "crystal-shop-v5";
+const APP_SHELL = ["/", "/login", "/pos", "/sales", "/manage", "/staff", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -21,6 +21,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_next/data/")) return;
   if (url.origin !== self.location.origin) return; // let cross-origin (e.g. Supabase) pass through untouched
 
   event.respondWith(

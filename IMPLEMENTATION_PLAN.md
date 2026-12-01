@@ -1,6 +1,15 @@
 # Crystal Shop — Price List & POS App
 ## Implementation Plan
 
+> **Status note (2026-10-27):** This is the original v1 design. It is kept for architectural context.
+> The current feature audit and the phased roadmap (sales history, inventory, security) are in
+> [`PROJECT_IMPLEMENTATION.md`](PROJECT_IMPLEMENTATION.md). Progress and agent handover notes are in
+> [`PROJECT_PROGRESS.md`](PROJECT_PROGRESS.md).
+>
+> Corrections from the audit: the session token in §4 is **not signed**. It is plain JSON in
+> `localStorage`. The Supabase helper in §7 is named `pushSalesToSupabase()`, not `pushSale()`.
+> The limitations in §10 still apply. Inventory tracking is **not** implemented yet.
+
 ## 1. Goal
 A simple, installable web app (PWA) for the shop that:
 - Works fully **offline** once installed on a phone ("Add to Home Screen").

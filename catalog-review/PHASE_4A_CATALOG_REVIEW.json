@@ -1,0 +1,5545 @@
+{
+  "format": "crystal-shop-pos.phase4a.catalog-review.v1",
+  "generatedAt": "2026-11-16",
+  "status": "owner-review-only; not imported or activated",
+  "sourceProjects": [
+    {
+      "name": "TazzBazar",
+      "access": "read-only",
+      "runtimeDependency": false
+    }
+  ],
+  "sourceFiles": {
+    "data/products.json": {
+      "count": 37,
+      "includedCategories": [
+        "baby-care",
+        "furniture",
+        "sports"
+      ],
+      "excludedAsUnrelated": true
+    },
+    "data/diapers-product-data.json": {
+      "products": 23,
+      "otherProducts": 46
+    },
+    "data/diapers-matched-products.json": {
+      "matchedProducts": 17
+    },
+    "data/diapers-ecommerce-ready.json": {
+      "products": 14
+    }
+  },
+  "rules": [
+    "No TazzBazar IDs become POS IDs.",
+    "No POS record is activated from this file.",
+    "Online and shop prices remain separate.",
+    "Missing cost, stock, unit or ambiguous price remains null/review.",
+    "Images are references only; no runtime path dependency."
+  ],
+  "categorySummary": [
+    "adult-diapers",
+    "baby-care"
+  ],
+  "records": [
+    {
+      "recordKey": "Smart Care||unspecified",
+      "proposedPosId": null,
+      "name": "Smart Care",
+      "brand": "Smart Care",
+      "productFamily": "Smart Care",
+      "category": "adult-diapers",
+      "packType": "Full Pack",
+      "size": "unspecified",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 95,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        950
+      ],
+      "sourceApprovedPackPricePKR": 950
+    },
+    {
+      "recordKey": "Rahat Adult||unspecified",
+      "proposedPosId": null,
+      "name": "Rahat Adult",
+      "brand": "Rahat Adult",
+      "productFamily": "Rahat Adult",
+      "category": "adult-diapers",
+      "packType": "Full Pack",
+      "size": "unspecified",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 90,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        950,
+        900
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Langot||S",
+      "proposedPosId": null,
+      "name": "Langot",
+      "brand": "Langot",
+      "productFamily": "Langot",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 92,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 25,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 second price is cropped: 225… (possibly 2250). Page 5 L and XXL both appear 70; verify. XL blank."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Langot||M",
+      "proposedPosId": null,
+      "name": "Langot",
+      "brand": "Langot",
+      "productFamily": "Langot",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 84,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 27,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 second price is cropped: 225… (possibly 2250). Page 5 L and XXL both appear 70; verify. XL blank."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Langot||L",
+      "proposedPosId": null,
+      "name": "Langot",
+      "brand": "Langot",
+      "productFamily": "Langot",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 70,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 30,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 second price is cropped: 225… (possibly 2250). Page 5 L and XXL both appear 70; verify. XL blank."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Langot||XL",
+      "proposedPosId": null,
+      "name": "Langot",
+      "brand": "Langot",
+      "productFamily": "Langot",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 32,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 second price is cropped: 225… (possibly 2250). Page 5 L and XXL both appear 70; verify. XL blank."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Langot||XXL",
+      "proposedPosId": null,
+      "name": "Langot",
+      "brand": "Langot",
+      "productFamily": "Langot",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 70,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 37,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 second price is cropped: 225… (possibly 2250). Page 5 L and XXL both appear 70; verify. XL blank."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Rocket||S",
+      "proposedPosId": null,
+      "name": "Rocket",
+      "brand": "Rocket",
+      "productFamily": "Rocket",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 96,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 24,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 sizes 2,3,4,5; mapping to S–XL inferred, verify."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": 2300
+    },
+    {
+      "recordKey": "Rocket||M",
+      "proposedPosId": null,
+      "name": "Rocket",
+      "brand": "Rocket",
+      "productFamily": "Rocket",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 88,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 26,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 sizes 2,3,4,5; mapping to S–XL inferred, verify."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": 2300
+    },
+    {
+      "recordKey": "Rocket||L",
+      "proposedPosId": null,
+      "name": "Rocket",
+      "brand": "Rocket",
+      "productFamily": "Rocket",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 80,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 29,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 sizes 2,3,4,5; mapping to S–XL inferred, verify."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": 2300
+    },
+    {
+      "recordKey": "Rocket||XL",
+      "proposedPosId": null,
+      "name": "Rocket",
+      "brand": "Rocket",
+      "productFamily": "Rocket",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 32,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 sizes 2,3,4,5; mapping to S–XL inferred, verify."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2300
+      ],
+      "sourceApprovedPackPricePKR": 2300
+    },
+    {
+      "recordKey": "Rocket|Size 6|XXL",
+      "proposedPosId": null,
+      "name": "Rocket",
+      "brand": "Rocket",
+      "productFamily": "Rocket",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": "Size 6",
+      "piecesPerPack": 52,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 38,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 size 6; XXL mapping inferred."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2000,
+        1900
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Rocket|Newborn|NB",
+      "proposedPosId": null,
+      "name": "Rocket",
+      "brand": "Rocket",
+      "productFamily": "Rocket",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "NB",
+      "manufacturerVariant": "Newborn",
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 22,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        900,
+        800
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Care Baby|Newborn|NB",
+      "proposedPosId": null,
+      "name": "Care Baby",
+      "brand": "Care Baby",
+      "productFamily": "Care Baby",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "NB",
+      "manufacturerVariant": "Newborn",
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 25,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      "sourceNotes": [
+        "Second price cropped: 130… (possibly 1300)."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1350
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Care Baby||S",
+      "proposedPosId": null,
+      "name": "Care Baby",
+      "brand": "Care Baby",
+      "productFamily": "Care Baby",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 96,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 26,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 3 note: 5 pieces = 210 near XXL."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2450,
+        2500
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Care Baby||M",
+      "proposedPosId": null,
+      "name": "Care Baby",
+      "brand": "Care Baby",
+      "productFamily": "Care Baby",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 88,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 29,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 3 note: 5 pieces = 210 near XXL."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2450,
+        2500
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Care Baby||L",
+      "proposedPosId": null,
+      "name": "Care Baby",
+      "brand": "Care Baby",
+      "productFamily": "Care Baby",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 80,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 31,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 3 note: 5 pieces = 210 near XXL."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2450,
+        2500
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Care Baby||XL",
+      "proposedPosId": null,
+      "name": "Care Baby",
+      "brand": "Care Baby",
+      "productFamily": "Care Baby",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 35,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 3 note: 5 pieces = 210 near XXL."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2450,
+        2500
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Care Baby||XXL",
+      "proposedPosId": null,
+      "name": "Care Baby",
+      "brand": "Care Baby",
+      "productFamily": "Care Baby",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 60,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 42,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 3 note: 5 pieces = 210 near XXL."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2450,
+        2500
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Good Care|Natural|M",
+      "proposedPosId": null,
+      "name": "Good Care",
+      "brand": "Good Care",
+      "productFamily": "Good Care Natural",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": "Natural",
+      "piecesPerPack": 84,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 26,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Confirm page 5 Good Care quantities belong to Natural variant."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250
+      ],
+      "sourceApprovedPackPricePKR": 2250
+    },
+    {
+      "recordKey": "Good Care|Natural|L",
+      "proposedPosId": null,
+      "name": "Good Care",
+      "brand": "Good Care",
+      "productFamily": "Good Care Natural",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": "Natural",
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 31,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Confirm page 5 Good Care quantities belong to Natural variant."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250
+      ],
+      "sourceApprovedPackPricePKR": 2250
+    },
+    {
+      "recordKey": "Good Care|Natural|XL",
+      "proposedPosId": null,
+      "name": "Good Care",
+      "brand": "Good Care",
+      "productFamily": "Good Care Natural",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": "Natural",
+      "piecesPerPack": 60,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 37,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Confirm page 5 Good Care quantities belong to Natural variant."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250
+      ],
+      "sourceApprovedPackPricePKR": 2250
+    },
+    {
+      "recordKey": "Good Care|Natural|XXL",
+      "proposedPosId": null,
+      "name": "Good Care",
+      "brand": "Good Care",
+      "productFamily": "Good Care Natural",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": "Natural",
+      "piecesPerPack": 56,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 40,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Confirm page 5 Good Care quantities belong to Natural variant."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250
+      ],
+      "sourceApprovedPackPricePKR": 2250
+    },
+    {
+      "recordKey": "Good Care|Pants|L",
+      "proposedPosId": null,
+      "name": "Good Care",
+      "brand": "Good Care",
+      "productFamily": "Good Care Pants",
+      "category": "baby-care",
+      "packType": "Pants",
+      "size": "L",
+      "manufacturerVariant": "Pants",
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 31,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250
+      ],
+      "sourceApprovedPackPricePKR": 2250
+    },
+    {
+      "recordKey": "Good Care|Pants|XL",
+      "proposedPosId": null,
+      "name": "Good Care",
+      "brand": "Good Care",
+      "productFamily": "Good Care Pants",
+      "category": "baby-care",
+      "packType": "Pants",
+      "size": "XL",
+      "manufacturerVariant": "Pants",
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 37,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250
+      ],
+      "sourceApprovedPackPricePKR": 2250
+    },
+    {
+      "recordKey": "Good Care|Pants|XXL",
+      "proposedPosId": null,
+      "name": "Good Care",
+      "brand": "Good Care",
+      "productFamily": "Good Care Pants",
+      "category": "baby-care",
+      "packType": "Pants",
+      "size": "XXL",
+      "manufacturerVariant": "Pants",
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 40,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250
+      ],
+      "sourceApprovedPackPricePKR": 2250
+    },
+    {
+      "recordKey": "Nana|Small pack|NB",
+      "proposedPosId": null,
+      "name": "Nana",
+      "brand": "Nana",
+      "productFamily": "Nana Small Pack",
+      "category": "baby-care",
+      "packType": "Economy / Small Pack",
+      "size": "NB",
+      "manufacturerVariant": "Small pack",
+      "piecesPerPack": 50,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1280,
+        1300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Nana|Small pack|S",
+      "proposedPosId": null,
+      "name": "Nana",
+      "brand": "Nana",
+      "productFamily": "Nana Small Pack",
+      "category": "baby-care",
+      "packType": "Economy / Small Pack",
+      "size": "S",
+      "manufacturerVariant": "Small pack",
+      "piecesPerPack": 44,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1280,
+        1300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Nana|Small pack|M",
+      "proposedPosId": null,
+      "name": "Nana",
+      "brand": "Nana",
+      "productFamily": "Nana Small Pack",
+      "category": "baby-care",
+      "packType": "Economy / Small Pack",
+      "size": "M",
+      "manufacturerVariant": "Small pack",
+      "piecesPerPack": 44,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1280,
+        1300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Nana|Small pack|L",
+      "proposedPosId": null,
+      "name": "Nana",
+      "brand": "Nana",
+      "productFamily": "Nana Small Pack",
+      "category": "baby-care",
+      "packType": "Economy / Small Pack",
+      "size": "L",
+      "manufacturerVariant": "Small pack",
+      "piecesPerPack": 40,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1280,
+        1300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Nana|Small pack|XL",
+      "proposedPosId": null,
+      "name": "Nana",
+      "brand": "Nana",
+      "productFamily": "Nana Small Pack",
+      "category": "baby-care",
+      "packType": "Economy / Small Pack",
+      "size": "XL",
+      "manufacturerVariant": "Small pack",
+      "piecesPerPack": 36,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1280,
+        1300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Nana|Small pack|XXL",
+      "proposedPosId": null,
+      "name": "Nana",
+      "brand": "Nana",
+      "productFamily": "Nana Small Pack",
+      "category": "baby-care",
+      "packType": "Economy / Small Pack",
+      "size": "XXL",
+      "manufacturerVariant": "Small pack",
+      "piecesPerPack": 30,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1280,
+        1300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Nana|Large pack|XL",
+      "proposedPosId": null,
+      "name": "Nana",
+      "brand": "Nana",
+      "productFamily": "Nana Large Pack",
+      "category": "baby-care",
+      "packType": "Large Pack",
+      "size": "XL",
+      "manufacturerVariant": "Large pack",
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500
+      ],
+      "sourceApprovedPackPricePKR": 2500
+    },
+    {
+      "recordKey": "Nana|Large pack|XXL",
+      "proposedPosId": null,
+      "name": "Nana",
+      "brand": "Nana",
+      "productFamily": "Nana Large Pack",
+      "category": "baby-care",
+      "packType": "Large Pack",
+      "size": "XXL",
+      "manufacturerVariant": "Large pack",
+      "piecesPerPack": 60,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500
+      ],
+      "sourceApprovedPackPricePKR": 2500
+    },
+    {
+      "recordKey": "Guddu||S",
+      "proposedPosId": null,
+      "name": "Guddu",
+      "brand": "Guddu",
+      "productFamily": "Guddu",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 48,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        940
+      ],
+      "sourceApprovedPackPricePKR": 940
+    },
+    {
+      "recordKey": "Guddu||M",
+      "proposedPosId": null,
+      "name": "Guddu",
+      "brand": "Guddu",
+      "productFamily": "Guddu",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 44,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        940
+      ],
+      "sourceApprovedPackPricePKR": 940
+    },
+    {
+      "recordKey": "Guddu||L",
+      "proposedPosId": null,
+      "name": "Guddu",
+      "brand": "Guddu",
+      "productFamily": "Guddu",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 40,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        940
+      ],
+      "sourceApprovedPackPricePKR": 940
+    },
+    {
+      "recordKey": "Guddu||XL",
+      "proposedPosId": null,
+      "name": "Guddu",
+      "brand": "Guddu",
+      "productFamily": "Guddu",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 36,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        940
+      ],
+      "sourceApprovedPackPricePKR": 940
+    },
+    {
+      "recordKey": "Rompers||S",
+      "proposedPosId": null,
+      "name": "Rompers",
+      "brand": "Rompers",
+      "productFamily": "Rompers",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 48,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 20,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Newborn crossed out on page 3."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        980,
+        1000
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Rompers||M",
+      "proposedPosId": null,
+      "name": "Rompers",
+      "brand": "Rompers",
+      "productFamily": "Rompers",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 44,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 22,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Newborn crossed out on page 3."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        980,
+        1000
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Rompers||L",
+      "proposedPosId": null,
+      "name": "Rompers",
+      "brand": "Rompers",
+      "productFamily": "Rompers",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 40,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 25,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Newborn crossed out on page 3."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        980,
+        1000
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Rompers||XL",
+      "proposedPosId": null,
+      "name": "Rompers",
+      "brand": "Rompers",
+      "productFamily": "Rompers",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 36,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 27,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Newborn crossed out on page 3."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        980,
+        1000
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Rompers||XXL",
+      "proposedPosId": null,
+      "name": "Rompers",
+      "brand": "Rompers",
+      "productFamily": "Rompers",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 33,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Newborn crossed out on page 3."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        980,
+        1000
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Tifal||S",
+      "proposedPosId": null,
+      "name": "Tifal",
+      "brand": "Tifal",
+      "productFamily": "Tifal",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 48,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 26,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Name written Tifal/Tifel; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1200
+      ],
+      "sourceApprovedPackPricePKR": 1200
+    },
+    {
+      "recordKey": "Tifal||M",
+      "proposedPosId": null,
+      "name": "Tifal",
+      "brand": "Tifal",
+      "productFamily": "Tifal",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 44,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 28,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Name written Tifal/Tifel; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1200
+      ],
+      "sourceApprovedPackPricePKR": 1200
+    },
+    {
+      "recordKey": "Tifal||L",
+      "proposedPosId": null,
+      "name": "Tifal",
+      "brand": "Tifal",
+      "productFamily": "Tifal",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 40,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 31,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Name written Tifal/Tifel; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1200
+      ],
+      "sourceApprovedPackPricePKR": 1200
+    },
+    {
+      "recordKey": "Tifal||XL",
+      "proposedPosId": null,
+      "name": "Tifal",
+      "brand": "Tifal",
+      "productFamily": "Tifal",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 36,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 35,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Name written Tifal/Tifel; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1200
+      ],
+      "sourceApprovedPackPricePKR": 1200
+    },
+    {
+      "recordKey": "Tifal||XXL",
+      "proposedPosId": null,
+      "name": "Tifal",
+      "brand": "Tifal",
+      "productFamily": "Tifal",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 30,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 41,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Name written Tifal/Tifel; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1200
+      ],
+      "sourceApprovedPackPricePKR": 1200
+    },
+    {
+      "recordKey": "Bona Papa||S",
+      "proposedPosId": null,
+      "name": "Bona Papa",
+      "brand": "Bona Papa",
+      "productFamily": "Bona Papa",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 96,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 23,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Spelling varies in scan; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250,
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Bona Papa||M",
+      "proposedPosId": null,
+      "name": "Bona Papa",
+      "brand": "Bona Papa",
+      "productFamily": "Bona Papa",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 88,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 25,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Spelling varies in scan; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250,
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Bona Papa||L",
+      "proposedPosId": null,
+      "name": "Bona Papa",
+      "brand": "Bona Papa",
+      "productFamily": "Bona Papa",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 80,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 28,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Spelling varies in scan; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250,
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Bona Papa||XL",
+      "proposedPosId": null,
+      "name": "Bona Papa",
+      "brand": "Bona Papa",
+      "productFamily": "Bona Papa",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 31,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Spelling varies in scan; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250,
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Bona Papa||XXL",
+      "proposedPosId": null,
+      "name": "Bona Papa",
+      "brand": "Bona Papa",
+      "productFamily": "Bona Papa",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 37,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Spelling varies in scan; verify packaging."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2250,
+        2300
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Molfix||NB",
+      "proposedPosId": null,
+      "name": "Molfix",
+      "brand": "Molfix",
+      "productFamily": "Molfix",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "NB",
+      "manufacturerVariant": null,
+      "piecesPerPack": 84,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 30,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "XXXL 35 appears as marginal note; confirm."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Molfix||S",
+      "proposedPosId": null,
+      "name": "Molfix",
+      "brand": "Molfix",
+      "productFamily": "Molfix",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 64,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 40,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "XXXL 35 appears as marginal note; confirm."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Molfix||M",
+      "proposedPosId": null,
+      "name": "Molfix",
+      "brand": "Molfix",
+      "productFamily": "Molfix",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 56,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 45,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "XXXL 35 appears as marginal note; confirm."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Molfix||L",
+      "proposedPosId": null,
+      "name": "Molfix",
+      "brand": "Molfix",
+      "productFamily": "Molfix",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 50,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 51,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "XXXL 35 appears as marginal note; confirm."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Molfix||XL",
+      "proposedPosId": null,
+      "name": "Molfix",
+      "brand": "Molfix",
+      "productFamily": "Molfix",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 44,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 58,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "XXXL 35 appears as marginal note; confirm."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Molfix||XXL",
+      "proposedPosId": null,
+      "name": "Molfix",
+      "brand": "Molfix",
+      "productFamily": "Molfix",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 38,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 67,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "XXXL 35 appears as marginal note; confirm."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Molfix||XXXL",
+      "proposedPosId": null,
+      "name": "Molfix",
+      "brand": "Molfix",
+      "productFamily": "Molfix",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 35,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "XXXL 35 appears as marginal note; confirm."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Canbebe||NB",
+      "proposedPosId": null,
+      "name": "Canbebe",
+      "brand": "Canbebe",
+      "productFamily": "Canbebe",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "NB",
+      "manufacturerVariant": null,
+      "piecesPerPack": 84,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 written Can Baby, page 6 Canbebe; confirm same product."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2600
+      ],
+      "sourceApprovedPackPricePKR": 2600
+    },
+    {
+      "recordKey": "Canbebe||S",
+      "proposedPosId": null,
+      "name": "Canbebe",
+      "brand": "Canbebe",
+      "productFamily": "Canbebe",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": 70,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 written Can Baby, page 6 Canbebe; confirm same product."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2600
+      ],
+      "sourceApprovedPackPricePKR": 2600
+    },
+    {
+      "recordKey": "Canbebe||M",
+      "proposedPosId": null,
+      "name": "Canbebe",
+      "brand": "Canbebe",
+      "productFamily": "Canbebe",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": 56,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 written Can Baby, page 6 Canbebe; confirm same product."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2600
+      ],
+      "sourceApprovedPackPricePKR": 2600
+    },
+    {
+      "recordKey": "Canbebe||L",
+      "proposedPosId": null,
+      "name": "Canbebe",
+      "brand": "Canbebe",
+      "productFamily": "Canbebe",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": 50,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 written Can Baby, page 6 Canbebe; confirm same product."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2600
+      ],
+      "sourceApprovedPackPricePKR": 2600
+    },
+    {
+      "recordKey": "Canbebe||XL",
+      "proposedPosId": null,
+      "name": "Canbebe",
+      "brand": "Canbebe",
+      "productFamily": "Canbebe",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 44,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 written Can Baby, page 6 Canbebe; confirm same product."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2600
+      ],
+      "sourceApprovedPackPricePKR": 2600
+    },
+    {
+      "recordKey": "Canbebe||XXL",
+      "proposedPosId": null,
+      "name": "Canbebe",
+      "brand": "Canbebe",
+      "productFamily": "Canbebe",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 38,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          6
+        ]
+      },
+      "sourceNotes": [
+        "Page 1 written Can Baby, page 6 Canbebe; confirm same product."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2600
+      ],
+      "sourceApprovedPackPricePKR": 2600
+    },
+    {
+      "recordKey": "Dry Pex||XXXL",
+      "proposedPosId": null,
+      "name": "Dry Pex",
+      "brand": "Dry Pex",
+      "productFamily": "Dry Pex",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": 40,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          5
+        ]
+      },
+      "sourceNotes": [
+        "Confirm brand spelling and XXXL quantity."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2400,
+        2450
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Best||S",
+      "proposedPosId": null,
+      "name": "Best",
+      "brand": "Best",
+      "productFamily": "Best",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "S",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 25,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          4
+        ]
+      },
+      "sourceNotes": [
+        "Page 4 confirms 2350; page 1 also notes half 1200."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2350
+      ],
+      "sourceApprovedPackPricePKR": 2350
+    },
+    {
+      "recordKey": "Best||M",
+      "proposedPosId": null,
+      "name": "Best",
+      "brand": "Best",
+      "productFamily": "Best",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "M",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 27,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          4
+        ]
+      },
+      "sourceNotes": [
+        "Page 4 confirms 2350; page 1 also notes half 1200."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2350
+      ],
+      "sourceApprovedPackPricePKR": 2350
+    },
+    {
+      "recordKey": "Best||L",
+      "proposedPosId": null,
+      "name": "Best",
+      "brand": "Best",
+      "productFamily": "Best",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "L",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 30,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          4
+        ]
+      },
+      "sourceNotes": [
+        "Page 4 confirms 2350; page 1 also notes half 1200."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2350
+      ],
+      "sourceApprovedPackPricePKR": 2350
+    },
+    {
+      "recordKey": "Best||XL",
+      "proposedPosId": null,
+      "name": "Best",
+      "brand": "Best",
+      "productFamily": "Best",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XL",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 33,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          4
+        ]
+      },
+      "sourceNotes": [
+        "Page 4 confirms 2350; page 1 also notes half 1200."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2350
+      ],
+      "sourceApprovedPackPricePKR": 2350
+    },
+    {
+      "recordKey": "Best||XXL",
+      "proposedPosId": null,
+      "name": "Best",
+      "brand": "Best",
+      "productFamily": "Best",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": "XXL",
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": 40,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1,
+          3,
+          4
+        ]
+      },
+      "sourceNotes": [
+        "Page 4 confirms 2350; page 1 also notes half 1200."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        2350
+      ],
+      "sourceApprovedPackPricePKR": 2350
+    },
+    {
+      "recordKey": "Best|Half pack|",
+      "proposedPosId": null,
+      "name": "Best",
+      "brand": "Best",
+      "productFamily": "Best Half Pack",
+      "category": "baby-care",
+      "packType": "Half Pack",
+      "size": null,
+      "manufacturerVariant": "Half pack",
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        1200
+      ],
+      "sourceApprovedPackPricePKR": 1200
+    },
+    {
+      "recordKey": "Care Baby Junior||",
+      "proposedPosId": null,
+      "name": "Care Baby Junior",
+      "brand": "Care Baby Junior",
+      "productFamily": "Care Baby Junior",
+      "category": "baby-care",
+      "packType": "Full Pack",
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          3,
+          4
+        ]
+      },
+      "sourceNotes": [
+        "Page 3 shows 65 and nearby 304, 270, 432; meaning unclear, not used as loose price or quantities."
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        650,
+        700
+      ],
+      "sourceApprovedPackPricePKR": null
+    },
+    {
+      "recordKey": "Max Dry Adult|Pants|",
+      "proposedPosId": null,
+      "name": "Max Dry Adult",
+      "brand": "Max Dry Adult",
+      "productFamily": "Max Dry Adult Pants",
+      "category": "adult-diapers",
+      "packType": "Pants",
+      "size": null,
+      "manufacturerVariant": "Pants",
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          4
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      },
+      "sourceListedPackPricesPKR": [
+        750
+      ],
+      "sourceApprovedPackPricePKR": 750
+    },
+    {
+      "recordKey": "other|Paper soap|1|80",
+      "proposedPosId": null,
+      "name": "Paper soap",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        80
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Rider|1|50-70",
+      "proposedPosId": null,
+      "name": "Rider",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        50,
+        70
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Name unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Touch / Sathi / Tosh|1|150",
+      "proposedPosId": null,
+      "name": "Touch / Sathi / Tosh",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        150
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Names unclear; nearby 10–25 notation unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Treat Hygiene|1|70",
+      "proposedPosId": null,
+      "name": "Treat Hygiene",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        70
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Name unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Pond face wash|1|550",
+      "proposedPosId": null,
+      "name": "Pond face wash",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        550
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Blanca|1|550",
+      "proposedPosId": null,
+      "name": "Blanca",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        550
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Johnson soap|1|250",
+      "proposedPosId": null,
+      "name": "Johnson soap",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        250
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Baby fruit feeding|1|250",
+      "proposedPosId": null,
+      "name": "Baby fruit feeding",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        250
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Vaseline 50mg|1|300",
+      "proposedPosId": null,
+      "name": "Vaseline 50mg",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        300
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Unit written 50mg; verify"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Hair spray small|1|350",
+      "proposedPosId": null,
+      "name": "Hair spray small",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        350
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Hair spray big|1|450",
+      "proposedPosId": null,
+      "name": "Hair spray big",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        450
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Camera pad|1|150-120",
+      "proposedPosId": null,
+      "name": "Camera pad",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        150,
+        120
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Name unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Cleopatra pads|1|180-200",
+      "proposedPosId": null,
+      "name": "Cleopatra pads",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        180,
+        200
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Molped|1|350",
+      "proposedPosId": null,
+      "name": "Molped",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        350
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Sensitive small|1|100",
+      "proposedPosId": null,
+      "name": "Sensitive small",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        100
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Sensitive big|1|120",
+      "proposedPosId": null,
+      "name": "Sensitive big",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        120
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Soft Creme|1|140-150",
+      "proposedPosId": null,
+      "name": "Soft Creme",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        140,
+        150
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Johnson / Dettol|1|250",
+      "proposedPosId": null,
+      "name": "Johnson / Dettol",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        250
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|China tissue KIZS|1|450",
+      "proposedPosId": null,
+      "name": "China tissue KIZS",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        450
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "600 sheets; spelling unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Nipple small 2P|1|100",
+      "proposedPosId": null,
+      "name": "Nipple small 2P",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        100
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Nipple large 2P|1|150",
+      "proposedPosId": null,
+      "name": "Nipple large 2P",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        150
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Nipple double lock large 2P|1|180-200",
+      "proposedPosId": null,
+      "name": "Nipple double lock large 2P",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        180,
+        200
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Liner sheet|1|100",
+      "proposedPosId": null,
+      "name": "Liner sheet",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        100
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Name unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Pocket tissue|1|40-50",
+      "proposedPosId": null,
+      "name": "Pocket tissue",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        40,
+        50
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Rahat 300 sheets|1|160-170",
+      "proposedPosId": null,
+      "name": "Rahat 300 sheets",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        160,
+        170
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Paliya 500 sheets|1|440-450",
+      "proposedPosId": null,
+      "name": "Paliya 500 sheets",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        440,
+        450
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Name unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Unclear tissue entry|1|230-250",
+      "proposedPosId": null,
+      "name": "Unclear tissue entry",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        230,
+        250
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Bottom line partially cut off"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Tissue roll Water Silk|1|80-70",
+      "proposedPosId": null,
+      "name": "Tissue roll Water Silk",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        80,
+        70
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Name unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Tissue roll Maxob|1|140-150",
+      "proposedPosId": null,
+      "name": "Tissue roll Maxob",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        140,
+        150
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [
+        "Name unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Tissue roll Rahat|1|60-55",
+      "proposedPosId": null,
+      "name": "Tissue roll Rahat",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        60,
+        55
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          1
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Paper soap|2|80",
+      "proposedPosId": null,
+      "name": "Paper soap",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        80
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Kid perfume|2|550",
+      "proposedPosId": null,
+      "name": "Kid perfume",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        550
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Nail kit|2|550",
+      "proposedPosId": null,
+      "name": "Nail kit",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        550
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Hand wash|2|350",
+      "proposedPosId": null,
+      "name": "Hand wash",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        350
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Bleach cream|2|350",
+      "proposedPosId": null,
+      "name": "Bleach cream",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        350
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Body perfume small|2|300",
+      "proposedPosId": null,
+      "name": "Body perfume small",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        300
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Body perfume large|2|450",
+      "proposedPosId": null,
+      "name": "Body perfume large",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        450
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Hair spray small|2|350",
+      "proposedPosId": null,
+      "name": "Hair spray small",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        350
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Hair spray large|2|450",
+      "proposedPosId": null,
+      "name": "Hair spray large",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        450
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Kid nail cutter|2|150",
+      "proposedPosId": null,
+      "name": "Kid nail cutter",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        150
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Pen perfume|2|120-150",
+      "proposedPosId": null,
+      "name": "Pen perfume",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        120,
+        150
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Eyebrow razor|2|150",
+      "proposedPosId": null,
+      "name": "Eyebrow razor",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        150
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Sefit body shave|2|180-200",
+      "proposedPosId": null,
+      "name": "Sefit body shave",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        180,
+        200
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [
+        "Brand unclear"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Feeder brush|2|200",
+      "proposedPosId": null,
+      "name": "Feeder brush",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        200
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|Paper board|2|100-120-200",
+      "proposedPosId": null,
+      "name": "Paper board",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        100,
+        120,
+        200
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [
+        "Handwriting and variant labels unclear: print, glass/plastic"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    },
+    {
+      "recordKey": "other|UHU|2|280-200-120-70",
+      "proposedPosId": null,
+      "name": "UHU",
+      "brand": null,
+      "productFamily": null,
+      "category": null,
+      "packType": null,
+      "size": null,
+      "manufacturerVariant": null,
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": null,
+      "regularShopPricePKR": null,
+      "approvedDiscountedShopPricePKR": null,
+      "loosePieceSellingPricePKR": null,
+      "purchaseCostPKR": null,
+      "sourceListedPricesPKR": [
+        280,
+        200,
+        120,
+        70
+      ],
+      "sourcePriceUnit": "unconfirmed",
+      "sourceStatus": "requires-review",
+      "approvalStatus": "owner-review-required",
+      "source": {
+        "file": "diapers-product-data.json",
+        "pages": [
+          2
+        ]
+      },
+      "sourceNotes": [
+        "Variants not specified"
+      ],
+      "imageFilename": null,
+      "inventory": {
+        "openingQuantity": null,
+        "status": "not supplied"
+      }
+    }
+  ],
+  "imageMatches": [
+    {
+      "identity": "The Best Diaper",
+      "brand": "The Best",
+      "size": "5 / X-Large",
+      "piecesPerPack": 72,
+      "listedPackPricesPKR": [
+        2350
+      ],
+      "approvedSellingPricePKR": 2350,
+      "loosePiecePricePKR": 33,
+      "category": "baby-care",
+      "verificationStatus": "matched",
+      "imageFilename": "Best XL.png",
+      "imageSourcePath": "data/Diapers/Best XL.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest has no pack quantities for Best sizes; the package shows 72 diapers.",
+        "The manifest also contains a separate Best half-pack price of PKR 1200."
+      ]
+    },
+    {
+      "identity": "Bona Papa Magic Baby Diapers",
+      "brand": "Bona Papa",
+      "size": "4 / L maxi",
+      "piecesPerPack": 80,
+      "listedPackPricesPKR": [
+        2250,
+        2300
+      ],
+      "approvedSellingPricePKR": null,
+      "loosePiecePricePKR": 28,
+      "category": "baby-care",
+      "verificationStatus": "matched",
+      "imageFilename": "Bona Papa L.png",
+      "imageSourcePath": "data/Diapers/Bona Papa L.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final selling price",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest lists PKR 2250 and PKR 2300 with no approved final price.",
+        "The handwritten spelling may vary; packaging confirms Bona Papa."
+      ]
+    },
+    {
+      "identity": "Canbebe Economy Pack",
+      "brand": "Canbebe",
+      "size": "6 / Extra Large",
+      "piecesPerPack": 24,
+      "listedPackPricesPKR": [
+        2600
+      ],
+      "approvedSellingPricePKR": 2600,
+      "loosePiecePricePKR": null,
+      "category": "baby-care",
+      "verificationStatus": "matched-with-quantity-conflict",
+      "imageFilename": "Canbebe XXL.png",
+      "imageSourcePath": "data/Diapers/Canbebe XXL.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The image shows 24 diapers, while the manifest lists Canbebe XXL quantity as 38.",
+        "The filename says XXL but the package says size 6 Extra Large.",
+        "The manifest also records the handwritten name Can Baby; packaging confirms Canbebe."
+      ]
+    },
+    {
+      "identity": "Carebaby Baby Diaper",
+      "brand": "Carebaby",
+      "size": "XL",
+      "piecesPerPack": 72,
+      "listedPackPricesPKR": [
+        2450,
+        2500
+      ],
+      "approvedSellingPricePKR": null,
+      "loosePiecePricePKR": 35,
+      "category": "baby-care",
+      "verificationStatus": "matched",
+      "imageFilename": "carebaby XL.png",
+      "imageSourcePath": "data/Diapers/carebaby XL.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final selling price",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest lists PKR 2450 and PKR 2500 with no approved final price.",
+        "A separate Care Baby Newborn entry has no matching image in the supplied folders."
+      ]
+    },
+    {
+      "identity": "Drypex Gold",
+      "brand": "Drypex Gold",
+      "size": "3 / Midi",
+      "piecesPerPack": 88,
+      "listedPackPricesPKR": [
+        2400,
+        2450
+      ],
+      "approvedSellingPricePKR": null,
+      "loosePiecePricePKR": null,
+      "category": "baby-care",
+      "verificationStatus": "partial-match",
+      "imageFilename": "Drypex Gold M.png",
+      "imageSourcePath": "data/Diapers/Drypex Gold M.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final selling price",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest only lists Dry Pex size XXXL quantity 40; it does not list the image's size 3/Midi quantity 88.",
+        "Confirm that Dry Pex in the manifest is the same brand as Drypex on the package."
+      ]
+    },
+    {
+      "identity": "Good Care Natural Baby Diapers",
+      "brand": "Good Care",
+      "size": "4 / Large",
+      "piecesPerPack": 72,
+      "listedPackPricesPKR": [
+        2250
+      ],
+      "approvedSellingPricePKR": 2250,
+      "loosePiecePricePKR": 31,
+      "category": "baby-care",
+      "verificationStatus": "matched",
+      "imageFilename": "GOOD CARE L.png",
+      "imageSourcePath": "data/Diapers/GOOD CARE L.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "Confirm that the manifest's Good Care Natural size quantities belong to this exact package variant."
+      ]
+    },
+    {
+      "identity": "Good Care Natural Pants",
+      "brand": "Good Care",
+      "size": "5 / X-Large",
+      "piecesPerPack": 60,
+      "listedPackPricesPKR": [
+        2250
+      ],
+      "approvedSellingPricePKR": 2250,
+      "loosePiecePricePKR": 37,
+      "category": "baby-care",
+      "verificationStatus": "matched-with-quantity-gap",
+      "imageFilename": "Good Care Pants XL.png",
+      "imageSourcePath": "data/Diapers/Good Care Pants XL.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest lists Good Care Pants sizes L, XL and XXL but no pack quantities; the image confirms XL/size 5 and 60 pieces."
+      ]
+    },
+    {
+      "identity": "Guddu Premium Diapers",
+      "brand": "Guddu",
+      "size": "2 / Mini",
+      "piecesPerPack": 80,
+      "listedPackPricesPKR": [
+        940
+      ],
+      "approvedSellingPricePKR": 940,
+      "loosePiecePricePKR": null,
+      "category": "baby-care",
+      "verificationStatus": "matched-with-quantity-conflict",
+      "imageFilename": "Guddu S.png",
+      "imageSourcePath": "data/Diapers/Guddu S.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The image shows 80 diapers, while the manifest lists Guddu S quantity as 48.",
+        "The filename uses S while the package uses size 2 Mini."
+      ]
+    },
+    {
+      "identity": "Molfix Pants",
+      "brand": "Molfix",
+      "size": "7 / XXL",
+      "piecesPerPack": 27,
+      "listedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "approvedSellingPricePKR": null,
+      "loosePiecePricePKR": 67,
+      "category": "baby-care",
+      "verificationStatus": "matched-with-quantity-conflict",
+      "imageFilename": "Molfix Pants XXL.png",
+      "imageSourcePath": "data/Diapers/Molfix Pants XXL.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final selling price",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The image is a Pants variant with 27 pieces, while the manifest's Molfix XXL quantity is 38 and does not distinguish Pants.",
+        "The manifest lists PKR 2500 and PKR 2550 with no approved final price."
+      ]
+    },
+    {
+      "identity": "Molfix Diaper",
+      "brand": "Molfix",
+      "size": "6 / Extra Dry",
+      "piecesPerPack": 38,
+      "listedPackPricesPKR": [
+        2500,
+        2550
+      ],
+      "approvedSellingPricePKR": null,
+      "loosePiecePricePKR": 67,
+      "category": "baby-care",
+      "verificationStatus": "matched-with-size-label-review",
+      "imageFilename": "Molfix XXL.png",
+      "imageSourcePath": "data/Diapers/Molfix XXL.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final selling price",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest quantity 38 matches the image, but the manifest labels the size XXL while the package visibly says size 6.",
+        "The manifest lists PKR 2500 and PKR 2550 with no approved final price."
+      ]
+    },
+    {
+      "identity": "NaNa Smarty Baby Diapers",
+      "brand": "NaNa Smarty",
+      "size": "5 / X-Large Junior",
+      "piecesPerPack": 72,
+      "listedPackPricesPKR": [
+        2500
+      ],
+      "approvedSellingPricePKR": 2500,
+      "loosePiecePricePKR": null,
+      "category": "baby-care",
+      "verificationStatus": "matched",
+      "imageFilename": "NaNa Smarty XL.png",
+      "imageSourcePath": "data/Diapers/NaNa Smarty XL.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "This matches the manifest's Nana Large pack XL quantity 72; confirm that the image is the large-pack variant."
+      ]
+    },
+    {
+      "identity": "Rocket Premium Diapers",
+      "brand": "Rocket",
+      "size": "4 / L",
+      "piecesPerPack": 80,
+      "listedPackPricesPKR": [
+        2300
+      ],
+      "approvedSellingPricePKR": 2300,
+      "loosePiecePricePKR": 29,
+      "category": "baby-care",
+      "verificationStatus": "matched",
+      "imageFilename": "Rocket L.png",
+      "imageSourcePath": "data/Diapers/Rocket L.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest's S–XL size mapping is inferred from numeric sizes; confirm the final size naming."
+      ]
+    },
+    {
+      "identity": "Rompers Premium Baby Diaper",
+      "brand": "Rompers",
+      "size": "L",
+      "piecesPerPack": 40,
+      "listedPackPricesPKR": [
+        980,
+        1000
+      ],
+      "approvedSellingPricePKR": null,
+      "loosePiecePricePKR": 25,
+      "category": "baby-care",
+      "verificationStatus": "matched",
+      "imageFilename": "Rompers L.png",
+      "imageSourcePath": "data/Diapers/Rompers L.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final selling price",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest lists PKR 980 and PKR 1000 with no approved final price.",
+        "Newborn is crossed out in the manifest and is not used for this image."
+      ]
+    },
+    {
+      "identity": "Tifal Baby Diaper",
+      "brand": "Tifal",
+      "size": "XXL",
+      "piecesPerPack": null,
+      "listedPackPricesPKR": [
+        1200
+      ],
+      "approvedSellingPricePKR": 1200,
+      "loosePiecePricePKR": 41,
+      "category": "baby-care",
+      "verificationStatus": "matched-with-quantity-conflict",
+      "imageFilename": "Tifal XXL.png",
+      "imageSourcePath": "data/Diapers/Tifal XXL.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "confirmed pack quantity",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest lists Tifal XXL quantity 30, while the image has an unclear marking that appears to include 60.",
+        "The manifest notes Tifal/Tifel spelling variation; packaging reads Tifal."
+      ]
+    },
+    {
+      "identity": "SmartCare Adult Diaper",
+      "brand": "SmartCare",
+      "size": "XL",
+      "piecesPerPack": 10,
+      "listedPackPricesPKR": [
+        950
+      ],
+      "approvedSellingPricePKR": 950,
+      "loosePiecePricePKR": 95,
+      "category": null,
+      "verificationStatus": "adult-separated-match",
+      "imageFilename": "SmartCare Adult Diaper.png",
+      "imageSourcePath": "data/Adult diapers/SmartCare Adult Diaper.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final adult-diaper category decision",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest has no pack quantity; the package shows 10.",
+        "The manifest title is Smart Care; packaging reads SmartCare."
+      ]
+    },
+    {
+      "identity": "Rahat Adult Diapers",
+      "brand": "Rahat",
+      "size": "Extra Large",
+      "piecesPerPack": 10,
+      "listedPackPricesPKR": [
+        950,
+        900
+      ],
+      "approvedSellingPricePKR": null,
+      "loosePiecePricePKR": 90,
+      "category": null,
+      "verificationStatus": "adult-separated-match",
+      "imageFilename": "Rahat Adult Diapers.png",
+      "imageSourcePath": "data/Adult diapers/Rahat Adult Diapers.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final selling price",
+        "final adult-diaper category decision",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest lists PKR 950 and PKR 900 with no approved final price.",
+        "The manifest has no pack quantity; the package shows 10 pieces."
+      ]
+    },
+    {
+      "identity": "MaxDry Adult Pants",
+      "brand": "MaxDry",
+      "size": "M",
+      "piecesPerPack": 10,
+      "listedPackPricesPKR": [
+        750
+      ],
+      "approvedSellingPricePKR": 750,
+      "loosePiecePricePKR": null,
+      "category": null,
+      "verificationStatus": "adult-separated-match",
+      "imageFilename": "MaxDry Adult Pants.png",
+      "imageSourcePath": "data/Adult diapers/MaxDry Adult Pants.png",
+      "source": {
+        "file": "diapers-matched-products.json",
+        "pages": []
+      },
+      "missingFields": [
+        "final adult-diaper category decision",
+        "sku",
+        "stock",
+        "approved product copy",
+        "second gallery image or reuse approval"
+      ],
+      "conflicts": [
+        "The manifest has no size details; the package shows M and waist size 72–122 cm."
+      ]
+    }
+  ],
+  "approvedOnlineReferences": [
+    {
+      "identity": "The Best Diaper - Size 5 X-Large",
+      "brand": "The Best",
+      "size": "5 / X-Large",
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": 2350,
+      "proposedInternalSku": "TB-DIAPER-BEST-5XL",
+      "readiness": "business_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The approved PKR 2350 price is recorded for Best generally; confirm it applies to this size-5/X-Large package.",
+        "The source manifest has no Best pack quantities; the package shows 72 pieces."
+      ]
+    },
+    {
+      "identity": "Bona Papa Magic Baby Diapers - Size 4 L",
+      "brand": "Bona Papa",
+      "size": "4 / L maxi",
+      "piecesPerPack": 80,
+      "onlineReferencePricePKR": null,
+      "proposedInternalSku": "TB-DIAPER-BONAPAPA-4L",
+      "readiness": "price_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "one final full-pack selling price",
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest lists PKR 2250 and PKR 2300; neither is approved as the final online price."
+      ]
+    },
+    {
+      "identity": "Canbebe Baby Diapers - XL",
+      "brand": "Canbebe",
+      "size": "XL",
+      "piecesPerPack": 44,
+      "onlineReferencePricePKR": 2600,
+      "proposedInternalSku": "TB-DPR-CANBEBE-XL-44",
+      "readiness": "ready_for_import",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The supplied image is approved as a representative image for the approved XL/44 listing."
+      ]
+    },
+    {
+      "identity": "Carebaby Baby Diaper - XL",
+      "brand": "Carebaby",
+      "size": "XL",
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": null,
+      "proposedInternalSku": "TB-DIAPER-CAREBABY-XL",
+      "readiness": "price_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "one final full-pack selling price",
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest lists PKR 2450 and PKR 2500; neither is approved as the final online price."
+      ]
+    },
+    {
+      "identity": "Drypex Gold - Size 7",
+      "brand": "Drypex Gold",
+      "size": "7",
+      "piecesPerPack": 40,
+      "onlineReferencePricePKR": 2400,
+      "proposedInternalSku": "TB-DPR-DRYPEX-7-40",
+      "readiness": "business_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "price for the photographed size/pack",
+        "stock availability",
+        "SKU approval",
+        "confirmation that Dry Pex and Drypex are the same product line",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest only lists Dry Pex XXXL/40; it does not provide a price for the photographed size 3/Midi/88 pack."
+      ]
+    },
+    {
+      "identity": "Good Care Natural Baby Diapers - Size 4 Large",
+      "brand": "Good Care",
+      "size": "4 / Large",
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": 2250,
+      "proposedInternalSku": "TB-DIAPER-GOODCARE-NATURAL-4L",
+      "readiness": "business_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "Confirm that the approved PKR 2250 Natural price applies to this exact size-4/L/72 package."
+      ]
+    },
+    {
+      "identity": "Good Care Natural Pants - Size 5 X-Large",
+      "brand": "Good Care",
+      "size": "5 / X-Large",
+      "piecesPerPack": 60,
+      "onlineReferencePricePKR": 2250,
+      "proposedInternalSku": "TB-DIAPER-GOODCARE-PANTS-5XL",
+      "readiness": "variant_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest lists Good Care Pants sizes but no pack quantities; the image confirms size 5/XL and 60 pieces. Confirm that PKR 2250 applies to this exact pack."
+      ]
+    },
+    {
+      "identity": "Guddu Premium Diapers - Mini",
+      "brand": "Guddu",
+      "size": "2 / Mini",
+      "piecesPerPack": 40,
+      "onlineReferencePricePKR": 950,
+      "proposedInternalSku": "TB-DPR-GUDDU-MINI-40",
+      "readiness": "variant_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The image shows 80 pieces, while the source manifest lists Guddu S quantity 48.",
+        "The filename says S while the package says size 2 Mini; confirm the final catalog label."
+      ]
+    },
+    {
+      "identity": "Molfix Pants - Size 7 XXL",
+      "brand": "Molfix",
+      "size": "7 / XXL",
+      "piecesPerPack": 27,
+      "onlineReferencePricePKR": null,
+      "proposedInternalSku": "TB-DIAPER-MOLFIX-PANTS-7XXL",
+      "readiness": "price_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "one final full-pack selling price",
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest lists PKR 2500 and PKR 2550 with no approved final price.",
+        "The image is a Pants variant with 27 pieces, while the generic Molfix XXL manifest quantity is 38."
+      ]
+    },
+    {
+      "identity": "Molfix Extra Dry Diaper - Size 6",
+      "brand": "Molfix",
+      "size": "6 / Extra Dry",
+      "piecesPerPack": 38,
+      "onlineReferencePricePKR": null,
+      "proposedInternalSku": "TB-DIAPER-MOLFIX-6",
+      "readiness": "price_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "one final full-pack selling price",
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest lists PKR 2500 and PKR 2550 with no approved final price.",
+        "The manifest labels this size XXL while the package visibly says size 6; confirm the final catalog label."
+      ]
+    },
+    {
+      "identity": "NaNa Smarty Baby Diapers - Size 5 X-Large",
+      "brand": "NaNa Smarty",
+      "size": "5 / X-Large Junior",
+      "piecesPerPack": 72,
+      "onlineReferencePricePKR": 2500,
+      "proposedInternalSku": "TB-DIAPER-NANA-5XL",
+      "readiness": "business_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "Confirm that the source manifest's PKR 2500 NaNa Large Pack price applies to this exact 72-piece image."
+      ]
+    },
+    {
+      "identity": "Rocket Premium Diapers - Size 4 L",
+      "brand": "Rocket",
+      "size": "4 / L",
+      "piecesPerPack": 80,
+      "onlineReferencePricePKR": 2300,
+      "proposedInternalSku": "TB-DIAPER-ROCKET-4L",
+      "readiness": "business_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest's S–XL mapping is inferred from numeric sizes; confirm the final size naming for the photographed size-4/L pack."
+      ]
+    },
+    {
+      "identity": "Rompers Premium Baby Diaper - L Lemon Fresh",
+      "brand": "Rompers",
+      "size": "L",
+      "piecesPerPack": 40,
+      "onlineReferencePricePKR": null,
+      "proposedInternalSku": "TB-DIAPER-ROMPERS-L",
+      "readiness": "price_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "one final full-pack selling price",
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest lists PKR 980 and PKR 1000 with no approved final price."
+      ]
+    },
+    {
+      "identity": "Tifal Baby Diaper - XXL",
+      "brand": "Tifal",
+      "size": "XXL",
+      "piecesPerPack": null,
+      "onlineReferencePricePKR": 1200,
+      "proposedInternalSku": "TB-DIAPER-TIFAL-XXL",
+      "readiness": "variant_confirmation_required",
+      "source": {
+        "file": "diapers-ecommerce-ready.json",
+        "pages": []
+      },
+      "missingFields": [
+        "confirmed pack quantity",
+        "stock availability",
+        "SKU approval",
+        "second gallery image or approval to reuse the primary image"
+      ],
+      "conflicts": [
+        "The source manifest lists 30 pieces while the image marking appears to include 60; confirm the package quantity.",
+        "Packaging reads Tifal; the handwritten source includes Tifal/Tifel spelling variation."
+      ]
+    }
+  ],
+  "unresolvedFields": [
+    "POS stable ID assignment",
+    "owner-approved category/brand/family for non-diaper items",
+    "regular/discounted physical-shop prices where ranges conflict",
+    "pack quantities where image and manifest conflict",
+    "loose-piece prices absent from source",
+    "purchase costs",
+    "opening inventory",
+    "unit/conversion approval",
+    "SKU/barcode",
+    "public copy and image reuse approval"
+  ],
+  "existingSeedComparisons": [
+    {
+      "seedIds": "seed-1..seed-18",
+      "currentNames": [
+        "Care Baby"
+      ],
+      "candidateFamilies": [
+        "Care Baby",
+        "Best"
+      ],
+      "issue": "Seed combines Care Baby/Best-like rows and uses current prices as if shop prices; preserve IDs and review each size/pack."
+    },
+    {
+      "seedIds": "seed-8..seed-13",
+      "currentNames": [
+        "Molfix"
+      ],
+      "candidateFamilies": [
+        "Molfix"
+      ],
+      "issue": "Seed sizes/quantities are not the source's verified size-6/XXL/Pants variants; no overwrite."
+    },
+    {
+      "seedIds": "seed-19..seed-22",
+      "currentNames": [
+        "Langot"
+      ],
+      "candidateFamilies": [
+        "Langot"
+      ],
+      "issue": "XL quantity missing in source; pack price and sizes require review."
+    },
+    {
+      "seedIds": "seed-23..seed-26",
+      "currentNames": [
+        "Guddu"
+      ],
+      "candidateFamilies": [
+        "Guddu"
+      ],
+      "issue": "Image match says Mini/80 while manifest S/48; quantity conflict."
+    },
+    {
+      "seedIds": "seed-27..seed-30",
+      "currentNames": [
+        "Rompers"
+      ],
+      "candidateFamilies": [
+        "Rompers"
+      ],
+      "issue": "Source has L/40 image and price range 980/1000; seed rows are not approved corrections."
+    },
+    {
+      "seedIds": "seed-31..seed-35",
+      "currentNames": [
+        "Rocket"
+      ],
+      "candidateFamilies": [
+        "Rocket"
+      ],
+      "issue": "Seed has implausible S/M quantities; source mappings and XXL/Newborn require review."
+    },
+    {
+      "seedIds": "seed-36..seed-40",
+      "currentNames": [
+        "Tifel"
+      ],
+      "candidateFamilies": [
+        "Tifal"
+      ],
+      "issue": "Packaging spelling is Tifal; correction is proposed only, not applied."
+    },
+    {
+      "seedIds": "seed-41..seed-48",
+      "currentNames": [
+        "Nana"
+      ],
+      "candidateFamilies": [
+        "Nana"
+      ],
+      "issue": "Small/Large pack distinction exists in source; seed rows do not carry pack type."
+    },
+    {
+      "seedIds": "seed-49..seed-52",
+      "currentNames": [
+        "Good Care"
+      ],
+      "candidateFamilies": [
+        "Good Care Natural"
+      ],
+      "issue": "Natural variant and quantities require confirmation; source also has Pants."
+    },
+    {
+      "seedIds": "seed-53..seed-56",
+      "currentNames": [
+        "Bona Papa"
+      ],
+      "candidateFamilies": [
+        "Bona Papa Magic"
+      ],
+      "issue": "Source price range and L-maxi label require approval."
+    },
+    {
+      "seedIds": "seed-57",
+      "currentNames": [
+        "Dry Pex"
+      ],
+      "candidateFamilies": [
+        "Dry Pex/Drypex Gold"
+      ],
+      "issue": "Brand/size conflicts with image-matched Drypex Gold size 3/Midi; no merge."
+    },
+    {
+      "seedIds": "seed-58..seed-59",
+      "currentNames": [
+        "Adult Pamper - Rahat",
+        "Adult Pamper - SmartCare"
+      ],
+      "candidateFamilies": [
+        "Rahat Adult",
+        "SmartCare Adult"
+      ],
+      "issue": "Adult records need category, size, pack quantity and price confirmation."
+    }
+  ]
+}

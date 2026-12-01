@@ -1,33 +1,31 @@
+import { isDemoMode } from "../lib/dataMode";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { isLoggedIn, logout } from "../lib/auth";
+import { auth, isOwner, isStaff } from "../lib/auth";
+import { useAuth } from "../lib/useAuth";
 import { supabaseEnabled } from "../lib/supabase";
-import { onSyncStatus, pendingSalesCount, syncNow } from "../lib/sync";
+import { syncEngine } from "../lib/sync";
 
 export default function Nav({ title }) {
   const router = useRouter();
-  const loggedIn = typeof window !== "undefined" && isLoggedIn();
+  const state = useAuth();
+  const staff = isStaff(state);
+  const owner = isOwner(state);
+  const [demo, setDemo] = useState(false);
   const [online, setOnline] = useState(true);
-  const [pending, setPending] = useState(0);
-  const [syncState, setSyncState] = useState("idle");
+  const [sync, setSync] = useState({ state: "idle", reason: "", pending: 0 });
 
   useEffect(() => {
+    setDemo(isDemoMode());
     setOnline(navigator.onLine);
-    setPending(pendingSalesCount());
-
+    setSync(syncEngine.getStatus());
     const handleOnline = () => setOnline(true);
     const handleOffline = () => setOnline(false);
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
-
-    const unsubscribe = onSyncStatus((status) => {
-      setSyncState(status.state);
-      setPending(pendingSalesCount());
-    });
-
-    const interval = setInterval(() => setPending(pendingSalesCount()), 15000);
-
+    const unsubscribe = syncEngine.subscribe(setSync);
+    const interval = setInterval(() => setSync(syncEngine.getStatus()), 15000);
     return () => {
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
@@ -36,10 +34,13 @@ export default function Nav({ title }) {
     };
   }, []);
 
-  function handleLogout() {
-    logout();
+  async function handleLogout() {
+    syncEngine.stop();
+    await auth.signOut();
     router.push("/login");
   }
+
+  const pending = sync.pending || 0;
 
   return (
     <>
@@ -47,38 +48,32 @@ export default function Nav({ title }) {
         <h1>{title || "Crystal Shop"}</h1>
         <nav>
           <Link href="/">Search</Link>
-          {loggedIn ? (
+          {staff ? (
             <>
               <Link href="/pos">POS</Link>
-              <Link href="/manage">Manage</Link>
-              <button onClick={handleLogout}>Logout</button>
+              {owner && <Link href="/sales">Sales</Link>}
+              {owner && <Link href="/manage">Manage</Link>}
+              {owner && <Link href="/inventory">Inventory</Link>}
+              {owner && <Link href="/financials">Financials</Link>}
+              {owner && <Link href="/register">Register</Link>}
+              {owner && <Link href="/expenses">Expenses</Link>}
+              {owner && <Link href="/purchases">Purchases</Link>}
+              {owner && <Link href="/staff">Staff</Link>}
+              <button type="button" onClick={handleLogout}>
+                Logout
+              </button>
             </>
-          ) : (
-            <Link href="/login">Staff Login</Link>
+          ) : state.status === "loading" ? null : (
+            <><Link href="/login">Staff Login</Link><Link href="/manage">Demo settings</Link></>
           )}
         </nav>
       </header>
-      {supabaseEnabled && (
-        <div className={`sync-bar ${online ? "" : "sync-bar-offline"}`}>
-          <span className={`dot ${online ? "dot-online" : "dot-offline"}`} />
-          {online ? (
-            pending > 0 ? (
-              <span>
-                {syncState === "syncing"
-                  ? `Syncing ${pending} sale${pending > 1 ? "s" : ""}…`
-                  : `${pending} sale${pending > 1 ? "s" : ""} waiting to sync`}
-              </span>
-            ) : (
-              <span>Online · all synced</span>
-            )
-          ) : (
-            <span>Offline — sales are saving on this device{pending > 0 ? ` (${pending} waiting)` : ""}</span>
-          )}
-          {online && pending > 0 && syncState !== "syncing" && (
-            <button className="sync-now-btn" onClick={() => syncNow()}>
-              Sync now
-            </button>
-          )}
+      {demo && <div className="sync-bar sync-bar-offline" role="status"><strong>Demo Mode</strong> ? Sample data only. No real sales or stock changes. <Link href="/manage">Demo settings</Link></div>}
+      {supabaseEnabled && staff && !demo && (
+        <div className={`sync-bar ${online && sync.state !== "failed" ? "" : "sync-bar-offline"}`}>
+          <span className={`dot ${online && sync.state !== "failed" ? "dot-online" : "dot-offline"}`} />
+          <span>Cloud uploads disabled. {pending} local sale(s) not uploaded.</span>
+
         </div>
       )}
     </>
