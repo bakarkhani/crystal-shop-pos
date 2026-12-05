@@ -1,11 +1,13 @@
-import { isDemoMode, DEMO_KEY } from "../lib/dataMode";
+import { isDemoMode as isDemoModeBase, isLocalOnlyMode, DEMO_KEY } from "../lib/dataMode";
+const isDemoMode = () => isDemoModeBase() || isLocalOnlyMode();
 import { useEffect, useMemo, useState } from "react";
 import Head from "next/head";
 import Nav from "../components/Nav";
+import SectionLinks from "../components/SectionLinks";
 import RequireAuth from "../components/RequireAuth";
 import { getSales, getSalesReadError, getPendingSales, exportBackup } from "../lib/store";
 import { downloadJSON, stamp } from "../lib/download";
-import { supabaseEnabled } from "../lib/supabase";
+import { supabaseEnabled, fetchFinancialData, callTrustedOperation } from "../lib/supabase";
 import { onSyncStatus } from "../lib/sync";
 import {
   normalizeSale,
@@ -18,6 +20,7 @@ import {
 } from "../lib/salesHistory";
 import { createDemoReturn, getDemoReturns, returnStatus } from "../lib/returns";
 import { receiptHtml } from "../lib/receipt";
+import { getLocalPersistence } from "../lib/localDatabase";
 
 const FILTERS = [
   ["all", "All"],
@@ -45,7 +48,32 @@ function SalesPage() {
   const [search, setSearch] = useState("");
   const [returnFilter, setReturnFilter] = useState("all");
 
-  function load() {
+  async function load() {
+    if (!isDemoMode() && supabaseEnabled) {
+      const result = await fetchFinancialData();
+      if (!result.ok) { setError(result.reason || "Shared sales could not be loaded."); setLoaded(true); return; }
+      const lineBySale = new Map();
+      result.saleLines.forEach((line) => {
+        const rows = lineBySale.get(line.sale_id) || [];
+        rows.push({ id: line.id, productId: line.product_variant_id, name: line.product_snapshot?.name || line.product_snapshot?.family || line.product_snapshot?.item_id || line.product_variant_id, brand: line.product_snapshot?.brand || "", category: "", size: line.product_snapshot?.size || line.product_snapshot?.diaper_size || "", sellingUnit: line.selling_unit, qty: Number(line.quantity), unitPrice: Number(line.actual_unit_price), actualUnitPrice: Number(line.actual_unit_price), lineTotal: Number(line.line_total), cogsComplete: line.cost_complete, cogs: Number(line.cogs || 0) });
+        lineBySale.set(line.sale_id, rows);
+      });
+      const refundBySale = new Map();
+      result.returns.forEach((record) => refundBySale.set(record.sale_id, (refundBySale.get(record.sale_id) || 0) + Number(record.refund_total)));
+      const sharedSales = result.sales.map((sale) => ({
+        id: sale.id, dateISO: sale.date_iso, lines: lineBySale.get(sale.id) || [], total: Number(sale.total), grossTotal: Number(sale.total), amountReceived: Number(sale.amount_received), change: Number(sale.change),
+        cogsComplete: (lineBySale.get(sale.id) || []).every((line) => line.cogsComplete), totalCogs: (lineBySale.get(sale.id) || []).reduce((sum, line) => sum + line.cogs, 0),
+        synced: true,
+      }));
+      setError("");
+      setSales(sortNewestFirst(sharedSales.map(normalizeSale)));
+      setReturns(result.returns.map((record) => ({
+        id: record.id, operationId: record.operation_id, saleId: record.sale_id, refundAmount: Number(record.refund_total), refundMethod: record.refund_method, reason: record.reason, recordedAt: record.created_at,
+        lines: result.returnLines.filter((line) => line.return_id === record.id).map((line) => ({ saleLineId: line.sale_line_id, quantity: Number(line.quantity), condition: line.condition, refundAmount: Number(line.refund_amount), costReversalAmount: Number(line.cost_reversal || 0) })),
+      })));
+      setLoaded(true);
+      return;
+    }
     try {
       const readError = getSalesReadError();
       const raw = getSales();
@@ -106,8 +134,7 @@ function SalesPage() {
     popup.print();
   }
 
-  function returnLine(sale, lineIndex) {
-    if (!isDemoMode()) return;
+  async function returnLine(sale, lineIndex) {
     const line = sale.lines[lineIndex];
     const already = returns.filter((record) => record.saleId === sale.id).flatMap((record) => record.lines || []).filter((entry) => entry.saleLineIndex === lineIndex).reduce((sum, entry) => sum + (entry.quantity || 0), 0);
     const remaining = (line.qty || 0) - already;
@@ -116,9 +143,23 @@ function SalesPage() {
     if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > remaining) return;
     const reason = window.prompt("Return reason (required)", "Customer return");
     if (!reason?.trim()) return;
-    const condition = window.prompt("Condition: unopened_resellable, opened_inspect, damaged, or unsuitable", "unopened_resellable");
+    const condition = window.prompt("Condition: unopened_resellable, opened_inspection, damaged, or unsuitable", "unopened_resellable");
+    if (!isDemoMode() && supabaseEnabled) {
+      const line = sale.lines[lineIndex];
+      const result = await callTrustedOperation("return", {
+        operation_id: crypto.randomUUID(),
+        sale_id: sale.id,
+        reason: reason.trim(),
+        refund_method: "bank",
+        lines: [{ sale_line_id: line.id, quantity, selling_unit: line.sellingUnit, condition }],
+      });
+      if (!result.ok) { window.alert(result.reason); return; }
+      await load();
+      return;
+    }
     const result = createDemoReturn({ operationId: `return-${sale.id}-${lineIndex}-${Date.now()}`, saleId: sale.id, lines: [{ saleLineIndex: lineIndex, quantity, condition }], reason });
-    if (!result.ok) window.alert(result.error); else load();
+    if (!result.ok) window.alert(result.error);
+    else { await getLocalPersistence(); await load(); }
   }
 
   return (
@@ -128,6 +169,7 @@ function SalesPage() {
       </Head>
       <Nav title="Sales History" />
       <div className="container">
+        <SectionLinks section="sales" />
         <p className="hint" style={{ marginTop: 0, marginBottom: 12 }}>
           {isDemoMode() ? "Demonstration transactions only. Business sales are not included." : "Sales recorded on this device. Dates and times use this device's clock."}
         </p>
@@ -291,7 +333,7 @@ function SalesPage() {
                                 {l.size ? ` (${l.size})` : ""} × {l.qty ?? "?"}
                                 <span className="item-meta"> @ {formatRs(l.actualUnitPrice ?? l.unitPrice)} · {l.sellingUnit} · returnable {remaining}</span>
                               </span>
-                              <span className="amount">{formatRs(l.lineTotal)} {s.demo && remaining > 0 && <button type="button" className="btn secondary" onClick={() => returnLine(s, i)}>Return</button>}</span>
+                              <span className="amount">{formatRs(l.lineTotal)} {remaining > 0 && <button type="button" className="btn secondary" onClick={() => returnLine(s, i)}>Return</button>}</span>
                             </div>
                             );
                           })

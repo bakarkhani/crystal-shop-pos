@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import { useAuth } from "../lib/useAuth";
 import { auth, isOwner, isStaff } from "../lib/auth";
+import { isLocalOnlyMode } from "../lib/dataMode";
 
 // Guards staff pages. role = "staff" (owner or staff) or "owner".
 // This protects local UI only. Protected remote reads reauthorize on the server;
@@ -10,6 +11,7 @@ import { auth, isOwner, isStaff } from "../lib/auth";
 export default function RequireAuth({ children, role = "staff" }) {
   const router = useRouter();
   const state = useAuth();
+  if (isLocalOnlyMode()) return <>{children}</>;
 
   useEffect(() => {
     if (state.status === "signed_out") router.replace("/login");

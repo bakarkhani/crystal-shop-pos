@@ -1,7 +1,9 @@
-import { isDemoMode, checkoutStorageKey } from "../lib/dataMode";
+import { isDemoMode as isDemoModeBase, isLocalOnlyMode, checkoutStorageKey } from "../lib/dataMode";
+const isDemoMode = () => isDemoModeBase() || isLocalOnlyMode();
 import { useEffect, useMemo, useRef, useState } from "react";
 import Head from "next/head";
 import Nav from "../components/Nav";
+import SectionLinks from "../components/SectionLinks";
 import RequireAuth from "../components/RequireAuth";
 import { searchItems, newSaleId, getSales } from "../lib/store";
 import { callTrustedOperation, fetchCheckoutCatalog } from "../lib/supabase";
@@ -10,6 +12,21 @@ import { calculateDiscountedCheckout } from "../lib/pricing";
 import { completeDemoCheckout } from "../lib/checkoutTransaction";
 import { getDemoRegisterState } from "../lib/cashRegister";
 import { formatRs } from "../lib/salesHistory";
+import { getBrowserOperationQueue } from "../lib/offlineQueue";
+import { getOperationSync, OFFLINE_SYNC_ENABLED } from "../lib/offlineSync";
+import { getLocalPersistence } from "../lib/localDatabase";
+
+function mapOperationalCatalog(rows) {
+  return rows.map((row) => ({
+    id: row.product_variant_id, productVariantId: row.product_variant_id, itemId: row.item_id,
+    name: row.name, brand: row.brand, category: row.category, size: row.diaper_size || row.size,
+    packType: row.pack_type, piecesPerPack: row.pieces_per_pack, sku: row.sku || null,
+    regularPackPrice: row.regular_pack == null ? null : Number(row.regular_pack),
+    regularLoosePrice: row.regular_loose == null ? null : Number(row.regular_loose),
+    regularUnitPrice: row.regular_unit == null ? null : Number(row.regular_unit),
+    price: row.regular_pack ?? row.regular_unit ?? row.regular_loose ?? null,
+  }));
+}
 
 function PosPage() {
   const [query, setQuery] = useState("");
@@ -77,18 +94,21 @@ function PosPage() {
   useEffect(() => {
     if (isDemoMode()) return;
     let active = true;
-    fetchCheckoutCatalog().then((result) => {
+    fetchCheckoutCatalog().then(async (result) => {
       if (!active) return;
-      if (!result.ok) { setCatalogStatus("error"); setStatus({ kind: "error", text: `Operational catalog unavailable: ${result.reason}` }); return; }
-      setOperationalCatalog(result.items.map((row) => ({
-        id: row.product_variant_id, productVariantId: row.product_variant_id, itemId: row.item_id,
-        name: row.name, brand: row.brand, category: row.category, size: row.diaper_size || row.size,
-        packType: row.pack_type, piecesPerPack: row.pieces_per_pack, sku: row.sku || null,
-        regularPackPrice: row.regular_pack == null ? null : Number(row.regular_pack),
-        regularLoosePrice: row.regular_loose == null ? null : Number(row.regular_loose),
-        regularUnitPrice: row.regular_unit == null ? null : Number(row.regular_unit),
-        price: row.regular_pack ?? row.regular_unit ?? row.regular_loose ?? null,
-      })));
+      const queue = getBrowserOperationQueue();
+      if (!result.ok) {
+        const cached = OFFLINE_SYNC_ENABLED ? await queue?.loadSnapshot("checkout-catalog").catch(() => null) : null;
+        if (active && cached?.value?.length) {
+          setOperationalCatalog(mapOperationalCatalog(cached.value));
+          setCatalogStatus("cached");
+          setStatus({ kind: "warn", text: "Using the last synchronized catalog. Stock and prices will be revalidated when queued sales synchronize." });
+          return;
+        }
+        setCatalogStatus("error"); setStatus({ kind: "error", text: `Operational catalog unavailable: ${result.reason}` }); return;
+      }
+      setOperationalCatalog(mapOperationalCatalog(result.items));
+      if (OFFLINE_SYNC_ENABLED && queue) await queue.saveSnapshot("checkout-catalog", result.items).catch(() => null);
       setCatalogStatus(result.items.length ? "ready" : "empty");
     });
     return () => { active = false; };
@@ -161,10 +181,8 @@ function PosPage() {
     if (isDemoMode()) {
       const demoResult = completeDemoCheckout({ operationId: checkoutId.current, lines, billDiscountType, billDiscountValue: billDiscountValue === "" ? 0 : billDiscountValue, amountReceived: checkout.received, actor: "demo-owner", ownerApproved, approvalReason, registerSessionId, requireRegisterSession: true });
       if (!demoResult.ok) { setStatus({ kind: "error", text: `Sale NOT saved: ${demoResult.error}` }); savingRef.current = false; setSaving(false); return; }
+      await getLocalPersistence();
       setLastSale(demoResult.record); setCart([]); setReceived(""); setBillDiscountValue(""); setApprovalReason(""); checkoutDone.current = true; setStatus({ kind: "ok", text: demoResult.duplicate ? "This demo sale was already saved." : "Demo sale and stock movement saved in the isolated demo workspace." }); savingRef.current = false; setSaving(false); return;
-    }
-    if (cart.some((line) => line.sellingUnit && line.sellingUnit !== "unit") || billDiscountType !== "none") {
-      setStatus({ kind: "error", text: "Integrated pack/loose checkout is restricted to Demo Mode until trusted atomic storage authorization exists." }); savingRef.current = false; setSaving(false); return;
     }
     if (paymentMethod === "cash" && !registerSessionId) {
       setStatus({ kind: "error", text: "Open and refresh an authorized register session before a cash checkout." });
@@ -186,6 +204,16 @@ function PosPage() {
     };
     const res = await callTrustedOperation("checkout", request);
     if (!res.ok) {
+      if (OFFLINE_SYNC_ENABLED && ["OFFLINE", "NETWORK"].includes(res.code)) {
+        const queue = getBrowserOperationQueue();
+        const queued = queue ? await queue.enqueue("checkout", request).catch(() => ({ ok: false })) : { ok: false };
+        if (queued.ok) {
+          setCart([]); setReceived(""); checkoutDone.current = true;
+          setStatus({ kind: "warn", text: "Sale saved as pending. It is not committed and stock is not deducted until synchronization succeeds." });
+          await getOperationSync()?.refresh();
+          savingRef.current = false; setSaving(false); return;
+        }
+      }
       setStatus({ kind: "error", text: `Sale NOT completed: ${res.reason}` });
       savingRef.current = false;
       setSaving(false);
@@ -212,6 +240,7 @@ function PosPage() {
       </Head>
       <Nav title="Point of Sale" />
       <div className="container">
+        <SectionLinks section="sales" />
         <input
           className="search-box"
           placeholder="Search item to add…"

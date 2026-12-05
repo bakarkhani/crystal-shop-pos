@@ -61,12 +61,25 @@ test("demo, malformed envelopes and unknown operations fail closed", async () =>
 });
 
 test("SQLSTATE mapping is safe and does not expose database details", async () => {
-  for (const [code, status] of [["42501", 403], ["23505", 409], ["23514", 409], ["55000", 409], ["22023", 422], ["XX000", 503]]) {
+  for (const [code, status] of [["42501", 403], ["23505", 409], ["23514", 409], ["55000", 409], ["22023", 422], ["22P02", 422], ["XX000", 503]]) {
     const f = fixture({ rpcError: { code, message: "private SQL and token" } });
     const res = await invoke(f.handler, request());
     assert.equal(res.statusCode, status); assert.equal(res.body.code, code);
     assert.ok(!JSON.stringify(res.body).includes("private SQL"));
   }
+});
+
+test("product administration has an independent default-off owner gate", async () => {
+  const calls = [];
+  const authorize = async (_req, options) => ({ status: 200, profile: { role: "owner" }, client: { rpc: async (...args) => { calls.push(args); return { data: { item_id: "product-1", product_variant_id: operationId }, error: null }; } } });
+  const body = { request: { operation_id: operationId, action: "create", name: "Baby item", category: "Baby Care", selling_unit: "unit", selling_price: 10 } };
+  const disabled = createTrustedRpcHandler({ authorize, writesEnabled: false, operationEnabled: () => false });
+  assert.equal((await invoke(disabled, request("manage-product", body))).statusCode, 503);
+  assert.equal(calls.length, 0);
+  const enabled = createTrustedRpcHandler({ authorize, writesEnabled: false, operationEnabled: (flag) => flag === "POS_PRODUCT_ADMIN_ENABLED" });
+  const response = await invoke(enabled, request("manage-product", body));
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(calls[0], ["trusted_manage_product", { p_request: body.request }]);
 });
 
 test("register close has a separate default-off activation gate", async () => {

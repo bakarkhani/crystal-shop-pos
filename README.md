@@ -64,6 +64,35 @@ Owner Manage > Export CSV preserves the original eight columns first, followed b
 
 Use Manage > Download backup or Sales > Download full backup before catalog changes. Business JSON files preserve raw crystal_* values, including malformed data, excluding legacy sessions, staff-role cache and the separate demo document. Supabase auth tokens are excluded because they use separate keys. Sales > Download pending sales exports local unconfirmed records for manual reconciliation; export does not upload or confirm them. Store backups privately. There is no automatic backup restore or automatic legacy-sales replay. Recover damaged data from copies under owner review; do not clear browser storage.
 
+## Launch configuration
+
+Deploy only after a managed Supabase project and dedicated shared-shop owner identity are approved. Configure on Vercel:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_ALLOW_REMOTE_SUPABASE=true`
+- `ALLOW_REMOTE_SUPABASE=true`
+- `POS_SHARED_ACCESS_ENABLED=true`
+- `NEXT_PUBLIC_POS_ACCESS_MODE=shared`
+- `POS_SHOP_PASSCODE_HASH`
+- `POS_SHARED_AUTH_EMAIL`
+- `POS_SHARED_AUTH_PASSWORD`
+- `POS_TRUSTED_WRITES_ENABLED=false` until isolated acceptance
+- `NEXT_PUBLIC_POS_TRUSTED_WRITES_ENABLED=false` until isolated acceptance
+- `POS_PRODUCT_ADMIN_ENABLED=false` until isolated acceptance
+- `NEXT_PUBLIC_POS_PRODUCT_ADMIN_ENABLED=false` until isolated acceptance
+- `NEXT_PUBLIC_POS_OFFLINE_SYNC_ENABLED=false` until managed acceptance
+
+Do not add `SUPABASE_SERVICE_ROLE_KEY` or any secret database credential to a
+`NEXT_PUBLIC_*` variable. Keep write gates disabled until migrations 005-020
+and the dedicated managed acceptance project are verified.
+
+Before first deployment, create a pre-deployment database backup in Supabase,
+run `scripts/verify-backup-restore.ps1` only against an isolated database, and
+download the owner-only shared database backup from Manage Products. Browser
+JSON/CSV exports supplement shared database backups; they do not replace
+managed PostgreSQL point-in-time backups.
+
 ## Tests and remaining release work
 
 `npm test` uses Node's built-in runner and synthetic in-memory storage; no real database is contacted. Tests cover auth controller failures/roles/logout, stable seeds, cart and payment validation, idempotent local save, CSV, legacy sales, sync planning and disabled application cloud entry points. Mock sync-engine tests are not proof of real database permissions or confirmed transactions. Build and verification results are recorded in PROJECT_PROGRESS.md.

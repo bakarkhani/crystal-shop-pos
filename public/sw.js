@@ -1,9 +1,24 @@
-const CACHE_NAME = "crystal-shop-v5";
-const APP_SHELL = ["/", "/login", "/pos", "/sales", "/manage", "/staff", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png"];
+const CACHE_NAME = "crystal-shop-local-v1";
+const APP_SHELL = ["/", "/login", "/pos", "/sales", "/manage", "/inventory", "/purchases", "/finance", "/expenses", "/financials", "/register", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const scripts = new Set();
+      for (const path of APP_SHELL) {
+        try {
+          const response = await fetch(path, { cache: "no-store" });
+          if (!response.ok) continue;
+          const copy = response.clone();
+          await cache.put(path, copy);
+          const html = await response.text();
+          for (const match of html.matchAll(/<script[^>]+src="([^"]+)"/g)) scripts.add(match[1]);
+        } catch { /* an optional shell route can be warmed on first visit */ }
+      }
+      await Promise.all([...scripts].map(async (script) => {
+        try { const response = await fetch(script, { cache: "no-store" }); if (response.ok) await cache.put(script, response); } catch { /* retry at runtime */ }
+      }));
+    }).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -17,7 +32,8 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Stale-while-revalidate: serve from cache immediately, update cache in background.
+// Stale-while-revalidate for the application shell. API responses and
+// Supabase traffic are never cached here; business snapshots live in IndexedDB.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);

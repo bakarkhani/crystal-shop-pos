@@ -139,6 +139,21 @@ test("thrown profile network errors fail closed", async () => {
   assert.equal((await a.refresh()).status, "error");
 });
 
+test("shared-shop mode permits only a recently server-verified session to reopen offline", async () => {
+  let time = 1000;
+  const storage = memStorage();
+  const client = fakeClient({ session: { user: { id: "u1", email: "shop@example.test" } } });
+  const online = createAuthController({ enabled: true, client, getProfile: profileOf({ role: "owner", active: true }), storage, now: () => time, allowOfflineAccess: true });
+  assert.equal((await online.refresh()).status, "signed_in");
+  const offline = createAuthController({ enabled: true, client, getProfile: async () => ({ ok: false, reason: "Network error" }), storage, isOnline: () => false, now: () => time + 100, allowOfflineAccess: true });
+  const state = await offline.refresh();
+  assert.equal(state.status, "signed_in"); assert.equal(state.offline, true);
+  const strict = createAuthController({ enabled: true, client, getProfile: async () => ({ ok: false, reason: "Network error" }), storage, isOnline: () => false, now: () => time + 100 });
+  assert.equal((await strict.refresh()).status, "error");
+  time += OFFLINE_PROFILE_MAX_AGE_MS + 1;
+  assert.equal((await offline.refresh()).status, "error", "expired local authorization cannot unlock offline");
+});
+
 
 test("browser user/role cache is never proof of the verified identity", async () => {
   const storage = memStorage();

@@ -1,3 +1,3 @@
-import { createProtectedReadHandler } from "../../lib/server/access";
+import { createProtectedReadHandler } from "../../lib/server/access.js";
 
 export default createProtectedReadHandler("staff");

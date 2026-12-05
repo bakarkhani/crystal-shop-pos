@@ -1,8 +1,10 @@
 import DemoControls from "../components/DemoControls";
-import { isDemoMode } from "../lib/dataMode";
+import { isDemoMode as isDemoModeBase, isLocalOnlyMode } from "../lib/dataMode";
+const isDemoMode = () => isDemoModeBase() || isLocalOnlyMode();
 import { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import Nav from "../components/Nav";
+import SectionLinks from "../components/SectionLinks";
 import RequireAuth from "../components/RequireAuth";
 import {
   getItems,
@@ -18,15 +20,41 @@ import {
   applyCloudPull,
 } from "../lib/store";
 import { planCatalogPush, planCatalogPull } from "../lib/catalogSync";
-import { supabaseEnabled, fetchCloudItems, upsertCloudItems } from "../lib/supabase";
+import { supabaseEnabled, fetchCloudItems, upsertCloudItems, fetchSharedProducts, fetchSharedDatabaseBackup, callProductAdminOperation } from "../lib/supabase";
 import { downloadJSON, downloadText, stamp } from "../lib/download";
 import { formatRs } from "../lib/salesHistory";
 import { planPreparedCatalogImport } from "../lib/catalogImport";
+import { getBrowserOperationQueue } from "../lib/offlineQueue";
+import { createLocalBackup, restoreLocalBackup, validateLocalBackup } from "../lib/localBackup";
 
-const BLANK = { id: "", name: "", brand: "", category: "", size: "", productFamily: "", diaperStyle: "", packType: "", piecesPerPack: "", sku: "", barcode: "", imageRef: "", sourceReference: "", pendingReview: false, price: "", note: "", baseUnit: "", unitVerified: false, cost: "", lowStockThreshold: "", regularPackPrice: "", minimumPackPrice: "", regularLoosePrice: "", minimumLoosePrice: "", authorizedDiscountPercent: "", authorizedDiscountAmount: "" };
+const BLANK = { id: "", variantId: "", itemUpdatedAt: "", variantUpdatedAt: "", name: "", brand: "", category: "", size: "", productFamily: "", diaperStyle: "", packType: "", piecesPerPack: "", sku: "", barcode: "", imageRef: "", sourceReference: "", pendingReview: false, price: "", sellingUnit: "unit", note: "", baseUnit: "", unitVerified: false, cost: "", lowStockThreshold: "", regularPackPrice: "", minimumPackPrice: "", regularLoosePrice: "", minimumLoosePrice: "", authorizedDiscountPercent: "", authorizedDiscountAmount: "" };
 
-function backupNow(reason) {
+function sharedProductToItem(row) {
+  const prices = row.prices || {}; const variant = row.variant || {};
+  const sellingUnit = ["pack", "loose", "unit"].includes(variant.primary_selling_unit) ? variant.primary_selling_unit : prices.regular_pack !== null && prices.regular_pack !== undefined ? "pack" : prices.regular_loose !== null && prices.regular_loose !== undefined ? "loose" : "unit";
+  const price = sellingUnit === "pack" ? prices.regular_pack : sellingUnit === "loose" ? prices.regular_loose : prices.regular_unit;
+  return { id: row.id, variantId: variant.id || "", itemUpdatedAt: row.updated_at || null, variantUpdatedAt: variant.updated_at || null, name: row.name || "", brand: row.brand || "", category: row.category || "", size: row.size || "", piecesPerPack: variant.pieces_per_pack, sku: variant.sku || "", barcode: variant.barcode || "", price, sellingUnit, active: row.active === true && variant.active === true && prices.approved === true, note: "", baseUnit: sellingUnit, unitVerifiedAt: row.updated_at || null, productFamily: "", diaperStyle: "", packType: sellingUnit === "pack" ? "Pack" : "", imageRef: "", sourceReference: "", pendingReview: false, cost: null, lowStockThreshold: null, regularPackPrice: prices.regular_pack, minimumPackPrice: null, regularLoosePrice: prices.regular_loose, minimumLoosePrice: null, authorizedDiscountPercent: null, authorizedDiscountAmount: null };
+}
+
+async function backupNow(reason) {
+  if (isLocalOnlyMode()) { downloadJSON(`crystal-shop-local-backup-${reason}-${stamp()}.json`, await createLocalBackup()); return; }
   downloadJSON(`crystal-shop-backup-${reason}-${stamp()}.json`, exportBackup());
+}
+
+async function sharedBackupNow(setStatus) {
+  const result = await fetchSharedDatabaseBackup();
+  if (!result.ok) {
+    setStatus(`Shared backup NOT created: ${result.reason}`);
+    return;
+  }
+  downloadJSON(`crystal-shop-shared-backup-${stamp()}.json`, result);
+  setStatus("Authoritative shared database backup downloaded.");
+}
+
+async function offlineRecoveryNow() {
+  const queue = getBrowserOperationQueue();
+  if (!queue) throw new Error("Offline recovery storage is unavailable in this browser.");
+  downloadJSON(`crystal-shop-offline-recovery-${stamp()}.json`, await queue.exportData());
 }
 
 function ManagePage() {
@@ -41,10 +69,33 @@ function ManagePage() {
   const [form, setForm] = useState(BLANK);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const [retryRequest, setRetryRequest] = useState(null);
   const fileInputRef = useRef(null);
   const preparedInputRef = useRef(null);
+  const backupInputRef = useRef(null);
 
-  function refresh() {
+  async function restoreLocalFile(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const value = JSON.parse(await file.text());
+      const check = validateLocalBackup(value);
+      if (!check.ok) { setStatus(check.error); return; }
+      if (!window.confirm(`Restore ${check.counts.items} products and ${check.counts.sales} sales?`)) return;
+      downloadJSON(`crystal-shop-pre-restore-${stamp()}.json`, await createLocalBackup());
+      const result = await restoreLocalBackup(value);
+      setStatus(result.ok ? "Local backup restored. Reloading…" : result.error);
+      if (result.ok) window.setTimeout(() => window.location.reload(), 200);
+    } catch (error) { setStatus(error.message || "Backup could not be restored."); }
+  }
+
+  async function refresh() {
+    if (supabaseEnabled && !isDemoMode()) {
+      const result = await fetchSharedProducts();
+      if (!result.ok) { setReadError(result.reason || "Shared products could not be loaded."); setItems([]); return; }
+      setReadError(""); setItems(result.products.map(sharedProductToItem)); return;
+    }
     setReadError(getItemsReadError() || "");
     setItems(getItems());
   }
@@ -54,14 +105,15 @@ function ManagePage() {
   }, []);
 
   function handleFormChange(field, value) {
+    setRetryRequest(null);
     setForm((f) => ({ ...f, [field]: value }));
   }
 
-  function handleSave(e) {
+  async function handleSave(e) {
     e.preventDefault();
     const name = form.name.trim();
     const price = Number(form.price);
-    if (!name || form.price === "" || !Number.isFinite(price) || price < 0) {
+    if (!name || form.price === "" || !Number.isFinite(price) || price < 0 || (supabaseEnabled && !isDemoMode() && price <= 0)) {
       setStatus("Name and a valid price are required.");
       return;
     }
@@ -77,6 +129,26 @@ function ManagePage() {
       setStatus("Enter the base unit before marking it verified.");
       return;
     }
+    if (supabaseEnabled && !isDemoMode()) {
+      const existing = items.find((item) => item.id === form.id);
+      const request = retryRequest || {
+        operation_id: crypto.randomUUID(), action: form.id ? "update" : "create",
+        ...(form.id ? { item_id: form.id, product_variant_id: form.variantId } : {}),
+        ...(form.id ? { expected_item_updated_at: form.itemUpdatedAt || existing?.itemUpdatedAt, expected_variant_updated_at: form.variantUpdatedAt || existing?.variantUpdatedAt } : {}),
+        name, category: form.category.trim(), brand: form.brand.trim() || null, size: form.size.trim() || null,
+        pieces_per_pack: form.piecesPerPack === "" ? null : Number(form.piecesPerPack), sku: form.sku.trim() || null,
+        barcode: form.barcode.trim() || null, selling_unit: form.sellingUnit, selling_price: price,
+        active: existing ? existing.active : true,
+      };
+      if (!request.category) { setStatus("Category is required."); return; }
+      if (request.selling_unit === "pack" && !(request.pieces_per_pack > 0)) { setStatus("Pieces per pack is required for pack pricing."); return; }
+      setRetryRequest(request); setBusy(true);
+      const response = await callProductAdminOperation(request);
+      setBusy(false);
+      setStatus(response.ok ? "Shared product saved." : `Product NOT saved: ${response.reason}. Retry uses the same operation ID.`);
+      if (response.ok) { setRetryRequest(null); setForm(BLANK); await refresh(); }
+      return;
+    }
     const res = upsertItem({
       id: form.id || undefined,
       name,
@@ -86,7 +158,7 @@ function ManagePage() {
       productFamily: form.productFamily.trim(),
       diaperStyle: form.diaperStyle.trim(),
       packType: form.packType.trim(),
-      piecesPerPack: form.piecesPerPack,
+      piecesPerPack: form.piecesPerPack === "" ? null : form.piecesPerPack,
       sku: form.sku.trim(),
       barcode: form.barcode.trim(),
       imageRef: form.imageRef.trim(),
@@ -98,17 +170,18 @@ function ManagePage() {
       unitVerified: form.unitVerified,
       cost: form.cost,
       lowStockThreshold: form.lowStockThreshold,
-      regularPackPrice: form.regularPackPrice,
-      minimumPackPrice: form.minimumPackPrice,
-      regularLoosePrice: form.regularLoosePrice,
-      minimumLoosePrice: form.minimumLoosePrice,
-      authorizedDiscountPercent: form.authorizedDiscountPercent,
-      authorizedDiscountAmount: form.authorizedDiscountAmount,
+      regularPackPrice: form.regularPackPrice === "" ? null : form.regularPackPrice,
+      minimumPackPrice: form.minimumPackPrice === "" ? null : form.minimumPackPrice,
+      regularLoosePrice: form.regularLoosePrice === "" ? null : form.regularLoosePrice,
+      minimumLoosePrice: form.minimumLoosePrice === "" ? null : form.minimumLoosePrice,
+      authorizedDiscountPercent: form.authorizedDiscountPercent === "" ? null : form.authorizedDiscountPercent,
+      authorizedDiscountAmount: form.authorizedDiscountAmount === "" ? null : form.authorizedDiscountAmount,
     });
     if (!res.ok) {
       setStatus(res.error);
       return;
     }
+    if (res.persisted) await res.persisted;
     setForm(BLANK);
     setStatus("Saved on this device.");
     refresh();
@@ -117,6 +190,9 @@ function ManagePage() {
   function handleEdit(item) {
     setForm({
       id: item.id,
+      variantId: item.variantId || "",
+      itemUpdatedAt: item.itemUpdatedAt || "",
+      variantUpdatedAt: item.variantUpdatedAt || "",
       name: item.name,
       brand: item.brand,
       category: item.category,
@@ -131,6 +207,7 @@ function ManagePage() {
       sourceReference: item.sourceReference,
       pendingReview: item.pendingReview,
       price: item.price === null ? "" : String(item.price),
+      sellingUnit: item.sellingUnit || "unit",
       note: item.note,
       baseUnit: item.baseUnit || "",
       unitVerified: Boolean(item.baseUnit && item.unitVerifiedAt),
@@ -147,12 +224,19 @@ function ManagePage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function handleArchive(item) {
+  async function handleArchive(item) {
     const next = !item.active;
     const msg = next
       ? `Restore "${item.name}"? It will be sellable and on the public price list again.`
       : `Archive "${item.name}"? It disappears from the POS and the public price list. Past sales keep their link to it.`;
     if (!window.confirm(msg)) return;
+    if (supabaseEnabled && !isDemoMode()) {
+      setBusy(true);
+      const response = await callProductAdminOperation({ operation_id: crypto.randomUUID(), action: "update", item_id: item.id, product_variant_id: item.variantId, expected_item_updated_at: item.itemUpdatedAt, expected_variant_updated_at: item.variantUpdatedAt, name: item.name, category: item.category, brand: item.brand || null, size: item.size || null, pieces_per_pack: item.piecesPerPack, sku: item.sku || null, barcode: item.barcode || null, selling_unit: item.sellingUnit || "unit", selling_price: item.price, active: next });
+      setBusy(false); setStatus(response.ok ? (next ? "Shared product activated." : "Shared product archived.") : `Product NOT changed: ${response.reason}`);
+      if (response.ok) await refresh();
+      return;
+    }
     const res = setItemActive(item.id, next);
     setStatus(res.ok ? (next ? "Product restored." : "Product archived.") : res.error);
     refresh();
@@ -308,6 +392,7 @@ function ManagePage() {
       </Head>
       <Nav title="Manage Products" />
       <div className="container">
+        <SectionLinks section="inventory" />
         {readError && (
           <div className="card">
             <p className="error-text" style={{ marginTop: 0 }}>Saved products could not be read: {readError}</p>
@@ -315,6 +400,7 @@ function ManagePage() {
           </div>
         )}
         <form className="card" onSubmit={handleSave}>
+          {supabaseEnabled && !isDemoMode() && <p className="hint">Product metadata and approved selling prices are shared. Stock and acquisition cost are managed separately under Inventory and Purchases.</p>}
           <div className="section-title" style={{ marginTop: 0 }}>
             {form.id ? "Edit product" : "Add new product"}
           </div>
@@ -361,8 +447,9 @@ function ManagePage() {
             </div>
             <div>
               <label htmlFor="f-price">Selling price (Rs.) *</label>
-              <input id="f-price" type="number" min="0" step="any" value={form.price} onChange={(e) => handleFormChange("price", e.target.value)} required />
+              <input id="f-price" type="number" min="0.01" step="0.01" value={form.price} onChange={(e) => handleFormChange("price", e.target.value)} required />
             </div>
+            {supabaseEnabled && !isDemoMode() && <div><label htmlFor="f-selling-unit">Selling unit *</label><select id="f-selling-unit" value={form.sellingUnit} onChange={(e) => handleFormChange("sellingUnit", e.target.value)}><option value="unit">Individual unit</option><option value="loose">Loose piece</option><option value="pack">Sealed pack</option></select></div>}
             <div>
               <label htmlFor="f-note">Note</label>
               <input id="f-note" value={form.note} onChange={(e) => handleFormChange("note", e.target.value)} />
@@ -415,8 +502,8 @@ function ManagePage() {
           </div>
           <p className="hint">Negotiated prices are transaction-only; regular prices remain unchanged. Minimums and discount limits are optional owner settings. Stock counts, receiving and pack/carton conversions are not active yet.</p>
           <div className="toolbar" style={{ marginTop: 12, marginBottom: 0 }}>
-            <button className="btn" type="submit">
-              {form.id ? "Save Changes" : "Add Product"}
+            <button className="btn" type="submit" disabled={busy}>
+              {busy ? "Saving…" : retryRequest ? "Retry Save" : form.id ? "Save Changes" : "Add Product"}
             </button>
             {form.id && (
               <button
@@ -444,8 +531,23 @@ function ManagePage() {
           <button type="button" className="btn secondary" disabled={isDemoMode()} onClick={() => preparedInputRef.current?.click()}>
             Preview prepared catalog
           </button>
-          <button type="button" className="btn secondary" onClick={() => { backupNow("manual"); setStatus("Backup file downloaded."); }}>
+          <button type="button" className="btn secondary" onClick={async () => { await backupNow("manual"); setStatus("Backup file downloaded."); }}>
             Download backup
+          </button>
+          {isLocalOnlyMode() && <>
+            <button type="button" className="btn secondary" onClick={() => backupInputRef.current?.click()}>Restore backup</button>
+            <input type="file" accept="application/json,.json" ref={backupInputRef} style={{ display: "none" }} onChange={restoreLocalFile} />
+          </>}
+          {supabaseEnabled && !isDemoMode() && (
+            <button type="button" className="btn secondary" disabled={busy} onClick={() => void sharedBackupNow(setStatus)}>
+              Download shared database backup
+            </button>
+          )}
+          <button type="button" className="btn secondary" onClick={async () => {
+            try { await offlineRecoveryNow(); setStatus("Offline queue recovery file downloaded."); }
+            catch (error) { setStatus(error.message || "Offline recovery export failed."); }
+          }}>
+            Download pending sync recovery
           </button>
           <input type="file" accept=".csv,text/csv" ref={fileInputRef} style={{ display: "none" }} onChange={handleImportFile} />
           <input type="file" accept=".csv,text/csv" ref={preparedInputRef} style={{ display: "none" }} onChange={handlePreparedImportFile} />
@@ -517,10 +619,10 @@ function ManagePage() {
                   {i.price === null ? "No price" : formatRs(i.price)}
                 </div>
                 <div className="row-actions">
-                  <button type="button" className="btn secondary" disabled={!i.id} onClick={() => handleEdit(i)}>
+                  <button type="button" className="btn secondary" disabled={!i.id || busy} onClick={() => handleEdit(i)}>
                     Edit
                   </button>
-                  <button type="button" className={`btn ${i.active ? "danger" : "secondary"}`} disabled={!i.id} onClick={() => handleArchive(i)}>
+                  <button type="button" className={`btn ${i.active ? "danger" : "secondary"}`} disabled={!i.id || busy} onClick={() => handleArchive(i)}>
                     {i.active ? "Archive" : "Restore"}
                   </button>
                 </div>
